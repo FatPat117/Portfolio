@@ -28,7 +28,7 @@ const ContactSection = () => {
                                                                                         href="mailto:ntphat110705@gmail.com"
                                                                                         className="text-foreground hover:text-primary transition-colors"
                                                                                 >
-                                                                                        Click here to mail me
+                                                                                        ntphat110705@gmail.com
                                                                                 </a>
                                                                         </div>
                                                                 </div>
@@ -43,7 +43,7 @@ const ContactSection = () => {
                                                                                         href="tel:+84915846339"
                                                                                         className="text-foreground hover:text-primary transition-colors"
                                                                                 >
-                                                                                        Click here to call me
+                                                                                        0915846339
                                                                                 </a>
                                                                         </div>
                                                                 </div>
@@ -59,13 +59,17 @@ const ContactSection = () => {
                                                                                 href="https://www.facebook.com/ngtanphat1107"
                                                                                 target="_blank"
                                                                         >
-                                                                                <Facebook className="h-6 w-6 text-primary" />
+                                                                                <Facebook className="h-6 w-6 text-primary hover:bg-white rounded-full hover:h-8 hover:w-8 hover:text-blue-500 transition-all duration-300" />
                                                                         </a>
                                                                         <a
                                                                                 href="https://www.linkedin.com/in/nguy%E1%BB%85n-t%E1%BA%A5n-ph%C3%A1t-8718622b6/"
                                                                                 target="_blank"
                                                                         >
-                                                                                <Linkedin className="h-6 w-6 text-primary" />
+                                                                                <Linkedin
+                                                                                        className="h-6 w-6 text-primary 
+                                                                                hover:rounded-full hover:bg-white 
+                                                                              hover:w-8 hover:h-8 hover:text-blue-500 transition-all duration-300"
+                                                                                />
                                                                         </a>
                                                                 </div>
                                                         </div>

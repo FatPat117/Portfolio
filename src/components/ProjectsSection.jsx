@@ -85,20 +85,24 @@ const ProjectsSection = () => {
                                                                 </div>
 
                                                                 <div className="flex justify-between items-center p-6">
-                                                                        <div className="flex space-x-3">
+                                                                        <div className="flex justify-baseline gap-x-6 ">
+                                                                                <p> View the Project: </p>
                                                                                 <a
                                                                                         href={project.demoUrl}
                                                                                         target="_blank"
-                                                                                        className="text-foreground/80 hover:text-primary hover:underline transition-all duration-300"
+                                                                                        className="flex text-foreground/80 hover:text-primary hover:underline transition-all duration-300 flex-1"
                                                                                 >
-                                                                                        <ExternalLink size={20} />
+                                                                                        <ExternalLink
+                                                                                                size={30}
+                                                                                                className="ml-5"
+                                                                                        />
                                                                                 </a>
                                                                                 <a
                                                                                         href={project.githubUrl}
                                                                                         target="_blank"
-                                                                                        className="text-foreground/80 hover:text-primary hover:underline transition-all duration-300"
+                                                                                        className="block text-foreground/80 hover:text-primary hover:underline transition-all duration-300"
                                                                                 >
-                                                                                        <Github size={20} />
+                                                                                        <Github size={30} />
                                                                                 </a>
                                                                         </div>
                                                                 </div>
@@ -109,9 +113,9 @@ const ProjectsSection = () => {
 
                                 <div className="text-center mt-12">
                                         <a
-                                                hrft="https://github.com/FatPat117"
+                                                href="https://github.com/FatPat117"
                                                 target="_blank"
-                                                className="cosmic-button w-fit flex items-center justify-center mx-auto gap-2"
+                                                className="cosmic-button w-fit flex items-center justify-center mx-auto gap-2 cursor-pointer"
                                         >
                                                 Check my Github <ArrowRight size={16} />
                                         </a>
