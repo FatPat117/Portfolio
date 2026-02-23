@@ -12,7 +12,7 @@ const HeroSection = () => {
                                                         {" "}
                                                         Tan
                                                 </span>
-                                                <span className="text-gradient ml-2 opacity-0 animate-fade-in-delay-2">
+                                                <span className="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent ml-2 opacity-0 animate-fade-in-delay-2">
                                                         {" "}
                                                         Phat
                                                 </span>

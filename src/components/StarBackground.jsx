@@ -70,7 +70,7 @@ function StarBackground() {
         }, []);
 
         return (
-                <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+                <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-0 dark:opacity-100 transition-opacity duration-700">
                         {stars.map((star) => {
                                 return (
                                         <div
