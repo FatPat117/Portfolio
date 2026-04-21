@@ -97,6 +97,7 @@
 
         body {
                 @apply bg-background text-foreground transition-all duration-500 ease-in-out;
+                margin: 0;
                 font-feature-settings: "rlig" 1, "calt" 1;
         }
 }
@@ -159,4 +160,5 @@
         margin: 0 auto;
         padding: 0;
         text-align: center;
+        min-height: 100vh;
 }

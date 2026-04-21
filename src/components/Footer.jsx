@@ -10,6 +10,8 @@ const Footer = () => {
                         </a>
                       </div>
                         <p className="text-center w-full">
+                              
+                              
                                 &copy; {new Date().getFullYear()} Nguyen Tan Phat. All rights reserved.
                         </p>
 

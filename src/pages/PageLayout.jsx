@@ -6,21 +6,19 @@ import StarBackground from "../components/StarBackground";
 import ThemeToggle from "../components/ThemeToggle";
 export default function PageLayout() {
         return (
-                <>
-                        <div className="min-h-screen flex flex-col mx-auto overflow-x-hidden bg-background text-color">
-                                {/* Theme Toggle */}
-                                <ThemeToggle />
-                                {/* Background Effects */}
-                                <StarBackground />
-                                {/* Navbar */}
-                                <Navbar />
-                                {/* Main content */}
-                                <main>
-                                        <Outlet />
-                                </main>
-                        </div>
+                <div className="min-h-screen flex flex-col mx-auto overflow-x-hidden bg-background text-color">
+                        {/* Theme Toggle */}
+                        <ThemeToggle />
+                        {/* Background Effects */}
+                        <StarBackground />
+                        {/* Navbar */}
+                        <Navbar />
+                        {/* Main content */}
+                        <main className="flex-1">
+                                <Outlet />
+                        </main>
                         {/* Footer */}
                         <Footer />
-                </>
+                </div>
         );
 }
