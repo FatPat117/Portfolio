@@ -1,24 +1,12 @@
-import { ArrowUpIcon } from "lucide-react";
-import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUp } from "lucide-react";
 
-const Footer = () => {
-        return (
-                <footer className="py-12 px-4  relative border-t border-border mt-12 pt-8 flex flex-wrap">
-                         <div className="flex flex-row-reverse justify-start items-end w-full">
-                        <a href="#hero" className="p-2 rounded-full bg-primary hover:bg-primary/80 transition-colors">
-                                <ArrowUpIcon />
-                        </a>
-                      </div>
-                        <p className="text-center w-full">
-                              
-                              
-                                &copy; {new Date().getFullYear()} Nguyen Tan Phat. All rights reserved.
-                        </p>
-
-                     
-                </footer>
-                
-        );
-};
-
-export default Footer;
+export default function Footer() {
+	const { pathname, search } = useLocation();
+	return (
+		<footer className="shell site-footer">
+			<span>© {new Date().getFullYear()} Nguyen Tan Phat</span>
+			<Link to={pathname === "/" ? "/#hero" : pathname + search + "#main"}>Back to top <ArrowUp size={16} /></Link>
+		</footer>
+	);
+}

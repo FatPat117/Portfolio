@@ -1,89 +1,54 @@
-import { Menu, X } from "lucide-react";
-import React, { useEffect, useState } from "react";
-const navItems = [
-        { name: "Home", href: "#hero" },
-        { name: "About", href: "#about" },
-        { name: "Skills", href: "#skills" },
-        { name: "Projects", href: "#projects" },
-        { name: "Contact", href: "#contact" },
-];
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { filterProjects, projectPath } from "../data/projects";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
-        const [isScroll, setIsScroll] = useState(false);
-        const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+	const [open, setOpen] = useState(false);
+	const trigger = useRef(null);
+	const { pathname } = useLocation();
+	const [params] = useSearchParams();
+	const category = pathname.startsWith("/projects") ? params.get("category") : "All";
 
-        const toggleMobileNav = () => {
-                setIsMobileNavOpen(!isMobileNavOpen);
-        };
+	function handleKey(event) {
+		if (open && event.key === "Escape") {
+			setOpen(false);
+			trigger.current.focus();
+		}
+	}
 
-        useEffect(() => {
-                const handleScroll = () => {
-                        setIsScroll(window.scrollY > 0);
-                };
-                window.addEventListener("scroll", handleScroll);
-                return () => window.removeEventListener("scroll", handleScroll);
-        }, []);
-
-        return (
-                <nav
-                        className={`fixed container w-full z-40 transition-all duration-300 px-20 ${
-                                isScroll ? "py-3 bg-background/80 backdrop-blur-md shadow-xs" : "py-5"
-                        }`}
-                >
-                        <div className=" flex items-center justify-between">
-                                <a href="#hero" className="text-sm font-bold flex items-center text-primary">
-                                        <span className="relative z-10">
-                                                <span className="text-glow  text-xl text-foreground">Pitachiti</span> -
-                                                Portfolio
-                                        </span>
-                                </a>
-
-                                {/* Desktop nav */}
-                                <div className="hidden md:flex space-x-8">
-                                        {navItems.map((item, idx) => {
-                                                return (
-                                                        <a
-                                                                href={item.href}
-                                                                key={idx}
-                                                                className="text-sm text-foreground/80 font-medium flex items-center hover:underline hover:text-primary transition-colors duration-300"
-                                                        >
-                                                                {item.name}
-                                                        </a>
-                                                );
-                                        })}
-                                </div>
-
-                                {/* Mobile nav */}
-                                <button
-                                        onClick={toggleMobileNav}
-                                        className="md:hidden p-2 text-foreground z-50"
-                                        aria-label={isMobileNavOpen ? "Close menu" : "Open menu"}
-                                >
-                                        {isMobileNavOpen ? <X size={24} /> : <Menu size={24} />}
-                                </button>
-                                <div
-                                        className={`fixed inset-0 bg-background/95 backdrop-blur-md z-40 flex flex-col items-center justify-center transition-all duration-400 md:hidden ${
-                                                isMobileNavOpen
-                                                        ? "opacity-100 pointer-events-auto"
-                                                        : "opacity-0 pointer-events-none"
-                                        }`}
-                                >
-                                        <div className="flex flex-col space-y-8 text-xl">
-                                                {navItems.map((item, idx) => {
-                                                        return (
-                                                                <a
-                                                                        href={item.href}
-                                                                        key={idx}
-                                                                        className="text-sm text-foreground/80 font-medium flex items-center hover:underline hover:text-primary transition-colors duration-300"
-                                                                        onClick={() => setIsMobileNavOpen(false)}
-                                                                >
-                                                                        {item.name}
-                                                                </a>
-                                                        );
-                                                })}
-                                        </div>
-                                </div>
-                        </div>
-                </nav>
-        );
+	return (
+		<header className="site-header">
+			<nav className="shell site-nav" aria-label="Main" onKeyDown={handleKey}
+				onBlur={event => {
+					if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+				}}>
+				<Link className="brand" to="/#hero" onClick={() => setOpen(false)}>
+					<svg viewBox="0 0 38 32" aria-hidden="true">
+						<path d="M0 2H23L20 9H13L6 30H0L7 9H0Z M24 2H30C42 2 38 21 26 21H22L19 30H12L19 10H26L24 15H27C31 15 33 8 29 8H22Z"/>
+					</svg>
+					Pitachiti
+				</Link>
+				<ThemeToggle />
+				<button className="icon-button menu-toggle" ref={trigger} aria-expanded={open}
+					aria-controls="site-links" aria-label={open ? "Close menu" : "Open menu"}
+					onClick={() => setOpen(!open)}>
+					{open ? <X size={20} /> : <Menu size={20} />}
+				</button>
+				<div id="site-links" className="site-links" data-open={open} onClick={() => setOpen(false)}>
+					<Link to="/#projects">Work</Link>
+					<Link className="catalog-link" to={projectPath(category)} aria-current={pathname === "/projects" ? "page" : undefined}>
+						Projects <span>{filterProjects("All").length}</span>
+					</Link>
+					<Link to="/#about">About</Link>
+					<Link to="/#skills">Skills</Link>
+					<a href="https://github.com/FatPat117" target="_blank" rel="noopener noreferrer">
+						GitHub <ArrowUpRight size={15} />
+					</a>
+					<Link className="pill ink" to="/#contact">Get in touch <ArrowUpRight size={16} /></Link>
+				</div>
+			</nav>
+		</header>
+	);
 }

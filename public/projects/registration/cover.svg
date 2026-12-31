@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" aria-hidden="true" style="color:#86e5cb">
+  <defs>
+    <linearGradient id="registration-glass" x2=".85" y2="1"><stop stop-color="currentColor" stop-opacity=".85"/><stop offset=".55" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".68"/></linearGradient>
+    <linearGradient id="registration-edge"><stop stop-color="currentColor"/><stop offset=".08" stop-color="#101724"/><stop offset=".47" stop-color="currentColor" stop-opacity=".55"/><stop offset=".53" stop-color="#101724"/><stop offset="1" stop-color="currentColor" stop-opacity=".7"/></linearGradient>
+    <pattern id="registration-mesh" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M0 0L68 34M0 34L68 0" stroke="currentColor" stroke-width=".6" opacity=".22"/></pattern>
+    <g id="registration-wires"><path d="M0 90l115 57h70l65 32" fill="none" stroke="currentColor" opacity=".65" stroke-width="1.3"/><circle r="3.5" cx="115" cy="147" fill="currentColor"/><path d="M0 148l68 34h75l95 48" fill="none" stroke="currentColor" opacity=".65" stroke-width="1.3"/><circle r="3.5" cx="68" cy="182" fill="currentColor"/><path d="M0 245l86-43h57l55-28" fill="none" stroke="currentColor" opacity=".65" stroke-width="1.3"/><circle r="3.5" cx="86" cy="202" fill="currentColor"/><path d="M30 320l100-50v-28l90-45" fill="none" stroke="currentColor" opacity=".65" stroke-width="1.3"/><circle r="3.5" cx="130" cy="270" fill="currentColor"/><path d="M112 0v49l103 52v42" fill="none" stroke="currentColor" opacity=".65" stroke-width="1.3"/><circle r="3.5" cx="112" cy="49" fill="currentColor"/><path d="M226 360v-46l57-29v-57" fill="none" stroke="currentColor" opacity=".65" stroke-width="1.3"/><circle r="3.5" cx="226" cy="314" fill="currentColor"/></g>
+  </defs>
+  <path fill="url(#registration-mesh)" d="M0 0h600v360H0z"/>
+  <use href="#registration-wires"/><use href="#registration-wires" transform="translate(600 360) rotate(180)"/>
+  <g transform="translate(300 230)">
+    <path fill="url(#registration-edge)" stroke="currentColor" d="M-139 0v14q0 5 8 9L-16 81q16 8 32 0l115-58q8-4 8-9V0Z"/>
+    <path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" fill="#101828"/><path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" stroke="currentColor" stroke-width="1.6" fill="url(#registration-glass)" fill-opacity="0.48"/>
+    <path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" transform="scale(.89)" fill="none" stroke="currentColor" opacity=".65"/>
+    <circle cx="85" cy="39" r="2.1" fill="white"/><circle cx="96" cy="33.5" r="2.1" fill="white"/><circle cx="107" cy="28" r="2.1" fill="white"/>
+  </g><g transform="translate(300 185)">
+    <path fill="url(#registration-edge)" stroke="currentColor" d="M-139 0v14q0 5 8 9L-16 81q16 8 32 0l115-58q8-4 8-9V0Z"/>
+    <path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" fill="#101828"/><path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" stroke="currentColor" stroke-width="1.6" fill="url(#registration-glass)" fill-opacity="0.48"/>
+    <path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" transform="scale(.89)" fill="none" stroke="currentColor" opacity=".65"/>
+    <circle cx="85" cy="39" r="2.1" fill="white"/><circle cx="96" cy="33.5" r="2.1" fill="white"/><circle cx="107" cy="28" r="2.1" fill="white"/>
+  </g><g transform="translate(300 140)">
+    <path fill="url(#registration-edge)" stroke="currentColor" d="M-139 0v14q0 5 8 9L-16 81q16 8 32 0l115-58q8-4 8-9V0Z"/>
+    <path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" fill="#101828"/><path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" stroke="currentColor" stroke-width="1.6" fill="url(#registration-glass)" fill-opacity="1"/>
+    <path d="M-131 -8L-16 -66Q0 -74 16 -66L131 -8Q147 0 131 8L16 66Q0 74-16 66L-131 8Q-147 0-131-8Z" transform="scale(.89)" fill="none" stroke="currentColor" opacity=".65"/>
+    <circle cx="85" cy="39" r="2.1" fill="white"/><circle cx="96" cy="33.5" r="2.1" fill="white"/><circle cx="107" cy="28" r="2.1" fill="white"/>
+  </g>
+  <g transform="translate(300 140) scale(4.4 2.75) rotate(-25) translate(-12 -12)"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"/></g>
+  </svg>

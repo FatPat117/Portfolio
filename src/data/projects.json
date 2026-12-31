@@ -1,0 +1,3142 @@
+[
+  {
+    "title": "Spotify Clone",
+    "category": "Fullstack",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
+      "Socket.io"
+    ],
+    "githubUrl": "https://github.com/FatPat117/Spotify",
+    "demoUrl": "https://spotify-date.onrender.com/",
+    "slug": "spotify",
+    "desc": "What can a listener still play when MongoDB goes offline? Explore the fallback catalog and its limits.",
+    "shots": [
+      {
+        "src": "/projects/spotify/01.png",
+        "alt": "Browse recommendations and start playback",
+        "width": 1600,
+        "height": 1000,
+        "thumbnail": {
+          "src": "/projects/spotify/slide-1-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/spotify/slide-1.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/spotify/02.png",
+        "alt": "Play an album in track order",
+        "width": 1600,
+        "height": 1000,
+        "thumbnail": {
+          "src": "/projects/spotify/slide-2-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/spotify/slide-2.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/spotify/03.png",
+        "alt": "Send messages while listening",
+        "width": 1600,
+        "height": 1000,
+        "thumbnail": {
+          "src": "/projects/spotify/slide-3-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/spotify/slide-3.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/spotify/04.png",
+        "alt": "Manage the song library",
+        "width": 1600,
+        "height": 1000,
+        "thumbnail": {
+          "src": "/projects/spotify/slide-4-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/spotify/slide-4.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/spotify/05.png",
+        "alt": "Review albums and track counts",
+        "width": 1600,
+        "height": 1000,
+        "thumbnail": {
+          "src": "/projects/spotify/slide-5-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/spotify/slide-5.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/spotify/06.png",
+        "alt": "Browse featured tracks on mobile",
+        "width": 390,
+        "height": 844,
+        "thumbnail": {
+          "src": "/projects/spotify/slide-6-thumb.webp",
+          "width": 65,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/spotify/slide-6.webp",
+          "width": 390,
+          "height": 844
+        }
+      }
+    ],
+    "section": "Portfolio",
+    "status": "Local demo · simulated accounts",
+    "focus": "When the database goes offline",
+    "insight": "The fallback catalog keeps 14 tracks available. Requests outside its read routes return 503 until the database is available.",
+    "steps": [
+      {
+        "label": "Open an album",
+        "path": "frontend/src/store/useMusicStore.ts",
+        "detail": "The music store loads the selected album and exposes its songs to the UI."
+      },
+      {
+        "label": "Build the queue",
+        "path": "frontend/src/store/usePlayerStore.ts",
+        "detail": "The player tracks the current song and queue position so playback can continue through the album."
+      },
+      {
+        "label": "Choose a catalog",
+        "path": "backend/src/server.js",
+        "detail": "The server selects the database routes or a limited catalog according to connection state."
+      },
+      {
+        "label": "Read offline data",
+        "path": "backend/src/routes/catalogRoutes.js",
+        "detail": "The fallback assigns track IDs and filters songs by album. An unknown album returns 404."
+      }
+    ],
+    "tint": "#57efb7",
+    "symbol": "wave",
+    "headline": "Music through a database outage",
+    "scenarios": [
+      {
+        "name": "Album request",
+        "nodes": [
+          {
+            "label": "Album ID",
+            "symbol": "wave"
+          },
+          {
+            "label": "Express API",
+            "symbol": "server"
+          },
+          {
+            "label": "Local catalog",
+            "symbol": "data"
+          },
+          {
+            "label": "Album tracks",
+            "symbol": "list"
+          }
+        ],
+        "result": "4 tracks · Urban Nights",
+        "detail": "GET /api/albums/album-1 returns the 4 tracks in Urban Nights. The complete fallback catalog has 14 tracks across four albums.",
+        "source": "backend/src/routes/catalogRoutes.js"
+      },
+      {
+        "name": "Unknown album",
+        "nodes": [
+          {
+            "label": "Unknown ID",
+            "symbol": "wave"
+          },
+          {
+            "label": "Express API",
+            "symbol": "server"
+          },
+          {
+            "label": "Local catalog",
+            "symbol": "data"
+          },
+          {
+            "label": "No match",
+            "symbol": "stop"
+          }
+        ],
+        "result": "404 · Album not found",
+        "sample": "No matching ID",
+        "detail": "Album IDs in the fallback catalog run from album-1 to album-4. A database ID from a previous session will not match them.",
+        "source": "backend/src/routes/catalogRoutes.js"
+      },
+      {
+        "name": "Admin request",
+        "nodes": [
+          {
+            "label": "Admin action",
+            "symbol": "wave"
+          },
+          {
+            "label": "Express API",
+            "symbol": "server"
+          },
+          {
+            "label": "Fallback router",
+            "symbol": "server"
+          },
+          {
+            "label": "Unavailable",
+            "symbol": "stop"
+          }
+        ],
+        "result": "503 · Database unavailable",
+        "sample": "Read-only catalog",
+        "detail": "The fallback only serves selected catalog routes. An admin request cannot reach a database write.",
+        "source": "backend/src/routes/catalogRoutes.js"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "wave",
+        "label": "React player",
+        "body": "The music store requests an album by its route ID. The player store manages the queue.",
+        "path": "frontend/src/store/useMusicStore.ts"
+      },
+      {
+        "symbol": "server",
+        "label": "Express API",
+        "body": "A connection check runs before the database-backed routes. Fallback responses are marked no-store.",
+        "path": "backend/src/server.js"
+      },
+      {
+        "symbol": "data",
+        "label": "MongoDB",
+        "body": "With a live connection, the album router delegates the lookup to its controller.",
+        "path": "backend/src/routes/albumRoutes.js"
+      },
+      {
+        "symbol": "file",
+        "label": "Local catalog",
+        "body": "The bundled catalog has its own IDs. Four albums contain 4, 4, 3 and 3 tracks.",
+        "path": "backend/src/routes/catalogRoutes.js"
+      }
+    ],
+    "mapTitle": "Two ways to load an album",
+    "connections": [
+      "GET album",
+      "Connected",
+      "Offline"
+    ],
+    "home": {
+      "order": 6,
+      "title": "Spotify Clone",
+      "description": "A Spotify-inspired music platform with real-time social activity, interactive playback experiences, admin operations, and streamlined media workflows. It combines modern authentication, dynamic UI updates, and scalable data handling to deliver a rich streaming product feel.",
+      "image": "/spotifyclone.jpg"
+    },
+    "shortcuts": [
+      {
+        "label": "Listen",
+        "index": 0
+      },
+      {
+        "label": "Album",
+        "index": 1
+      },
+      {
+        "label": "Chat",
+        "index": 2
+      },
+      {
+        "label": "Admin",
+        "index": 3
+      }
+    ],
+    "control": {
+      "type": "album",
+      "label": "Offline request",
+      "albums": [
+        {
+          "title": "Urban Nights",
+          "tracks": [
+            {
+              "title": "City Rain",
+              "seconds": 39
+            },
+            {
+              "title": "Neon Lights",
+              "seconds": 36
+            },
+            {
+              "title": "Urban Jungle",
+              "seconds": 36
+            },
+            {
+              "title": "Neon Dreams",
+              "seconds": 39
+            }
+          ]
+        },
+        {
+          "title": "Coastal Dreaming",
+          "tracks": [
+            {
+              "title": "Summer Daze",
+              "seconds": 24
+            },
+            {
+              "title": "Ocean Waves",
+              "seconds": 28
+            },
+            {
+              "title": "Crystal Rain",
+              "seconds": 39
+            },
+            {
+              "title": "Starlight",
+              "seconds": 30
+            }
+          ]
+        },
+        {
+          "title": "Midnight Sessions",
+          "tracks": [
+            {
+              "title": "Stay With Me",
+              "seconds": 46
+            },
+            {
+              "title": "Midnight Drive",
+              "seconds": 41
+            },
+            {
+              "title": "Moonlight Dance",
+              "seconds": 27
+            }
+          ]
+        },
+        {
+          "title": "Eastern Dreams",
+          "tracks": [
+            {
+              "title": "Lost in Tokyo",
+              "seconds": 24
+            },
+            {
+              "title": "Neon Tokyo",
+              "seconds": 39
+            },
+            {
+              "title": "Purple Sunset",
+              "seconds": 17
+            }
+          ]
+        }
+      ],
+      "other": [
+        "Unknown ID",
+        "Admin write"
+      ]
+    },
+    "cover": {
+      "src": "/projects/spotify/cover.webp",
+      "width": 640,
+      "height": 400,
+      "alt": "Browse recommendations and start playback"
+    },
+    "phoneCover": {
+      "src": "/projects/spotify/phone.webp",
+      "width": 240,
+      "height": 519,
+      "alt": "Browse featured tracks on mobile"
+    }
+  },
+  {
+    "title": "YouTube API",
+    "category": "Backend",
+    "tags": [
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "Cloudinary"
+    ],
+    "githubUrl": "https://github.com/FatPat117/Youtube_Clone_API",
+    "slug": "youtube-api",
+    "desc": "Follow a clip and thumbnail through authentication, file handling and cloud storage. Find out where a bad upload stops.",
+    "shots": [],
+    "section": "Portfolio",
+    "status": "Source walkthrough · multipart upload",
+    "focus": "What happens to an upload?",
+    "insight": "POST /api/v1/videos creates the record. PATCH /api/v1/videos/toggle-publish/:videoId changes visibility.",
+    "steps": [
+      {
+        "label": "Authenticate",
+        "path": "src/middlewares/authentication.js",
+        "detail": "Read the token from a cookie or authorization header. A missing token returns 401 before upload."
+      },
+      {
+        "label": "Stage files",
+        "path": "src/routes/videoRoutes.js",
+        "detail": "Multer receives videoFile and thumbnail together as multipart fields."
+      },
+      {
+        "label": "Validate",
+        "path": "src/controllers/videoController.js",
+        "detail": "Check the clip, thumbnail and required fields before contacting the media provider. Missing media returns 400."
+      },
+      {
+        "label": "Upload media",
+        "path": "src/utils/cloudinary.js",
+        "detail": "Send the video and thumbnail separately. The controller uses the returned URLs, public IDs and video duration."
+      },
+      {
+        "label": "Save video",
+        "path": "src/models/Video.js",
+        "detail": "Store the video with its owner. The creation handler returns 201."
+      }
+    ],
+    "tint": "#ff807b",
+    "symbol": "video",
+    "headline": "From raw footage to a video record",
+    "scenarios": [
+      {
+        "name": "Valid upload",
+        "nodes": [
+          {
+            "label": "JWT guard",
+            "symbol": "lock"
+          },
+          {
+            "label": "Multer",
+            "symbol": "upload"
+          },
+          {
+            "label": "Cloudinary",
+            "symbol": "cloud"
+          },
+          {
+            "label": "MongoDB",
+            "symbol": "data"
+          }
+        ],
+        "result": "201 · Video created",
+        "detail": "After validation, the controller uploads both files and saves their URLs and public IDs with the owner. Publishing has its own PATCH route.",
+        "source": "src/controllers/videoController.js",
+        "sample": "clip.mp4 + cover.png"
+      },
+      {
+        "name": "Missing token",
+        "nodes": [
+          {
+            "label": "POST /api/v1/videos",
+            "symbol": "server"
+          },
+          {
+            "label": "JWT guard",
+            "symbol": "lock"
+          },
+          {
+            "label": "Token missing",
+            "symbol": "stop"
+          },
+          {
+            "label": "Request stopped",
+            "symbol": "stop"
+          }
+        ],
+        "result": "401 · Sign-in required",
+        "detail": "Authentication runs before Multer, so the upload middleware never handles the files.",
+        "source": "src/middlewares/authentication.js",
+        "sample": "Token missing"
+      },
+      {
+        "name": "No thumbnail",
+        "nodes": [
+          {
+            "label": "JWT guard",
+            "symbol": "lock"
+          },
+          {
+            "label": "Multer",
+            "symbol": "upload"
+          },
+          {
+            "label": "Media check",
+            "symbol": "lock"
+          },
+          {
+            "label": "Request stopped",
+            "symbol": "stop"
+          }
+        ],
+        "result": "400 · Missing media",
+        "detail": "Even with complete metadata and a video, a missing thumbnail stops processing before Cloudinary.",
+        "source": "src/controllers/videoController.js",
+        "sample": "clip.mp4 only"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "lock",
+        "label": "JWT + Multer",
+        "body": "The route checks identity before accepting videoFile and thumbnail.",
+        "path": "src/routes/videoRoutes.js"
+      },
+      {
+        "symbol": "code",
+        "label": "Video controller",
+        "body": "The handler checks the required fields and both local files before uploading either one.",
+        "path": "src/controllers/videoController.js"
+      },
+      {
+        "symbol": "cloud",
+        "label": "Cloudinary",
+        "body": "The video and thumbnail use distinct upload destinations. The video response also supplies duration.",
+        "path": "src/utils/cloudinary.js"
+      },
+      {
+        "symbol": "data",
+        "label": "MongoDB",
+        "body": "The Video document references the owner and both media assets by URL and public ID.",
+        "path": "src/models/Video.js"
+      }
+    ],
+    "mapTitle": "Files and metadata live separately",
+    "connections": [
+      "Multipart",
+      "Upload files",
+      "Save record"
+    ],
+    "home": {
+      "order": 3,
+      "title": "Youtube Clone",
+      "description": "A YouTube-inspired platform architecture featuring media-focused data models, authentication, and content management flows for videos, channels, and user interactions. The project emphasizes robust REST design, Cloudinary-based media handling, and maintainable service structure.",
+      "image": "/youtubeapi.png"
+    },
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/youtube-api/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "YouTube API · From raw footage to a video record"
+    },
+    "control": {
+      "type": "checks",
+      "labels": [
+        "JWT present",
+        "Thumbnail attached"
+      ],
+      "presets": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "priority": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "title": "CodeSync",
+    "category": "Fullstack",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Convex",
+      "Clerk",
+      "Stream.io"
+    ],
+    "githubUrl": "https://github.com/FatPat117/CodeSync",
+    "demoUrl": "https://online-interview-platform-two.vercel.app/",
+    "slug": "codesync",
+    "desc": "See how a scheduled interview, a video room and a reviewer’s notes stay connected.",
+    "shots": [
+      {
+        "src": "/projects/codesync/01.png",
+        "alt": "Review candidates by interview stage",
+        "width": 1440,
+        "height": 1035,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-1-thumb.webp",
+          "width": 180,
+          "height": 129
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-1.webp",
+          "width": 1080,
+          "height": 776
+        }
+      },
+      {
+        "src": "/projects/codesync/06.png",
+        "alt": "Pick participants and a date",
+        "width": 1440,
+        "height": 960,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-2-thumb.webp",
+          "width": 180,
+          "height": 120
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-2.webp",
+          "width": 1080,
+          "height": 720
+        }
+      },
+      {
+        "src": "/projects/codesync/02.png",
+        "alt": "Browse scheduled interviews",
+        "width": 1440,
+        "height": 960,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-3-thumb.webp",
+          "width": 180,
+          "height": 120
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-3.webp",
+          "width": 1080,
+          "height": 720
+        }
+      },
+      {
+        "src": "/projects/codesync/07.png",
+        "alt": "Check interviews as a candidate",
+        "width": 1440,
+        "height": 900,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-4-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-4.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/codesync/03.png",
+        "alt": "Work through a problem in the editor",
+        "width": 1440,
+        "height": 900,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-5-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-5.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/codesync/08.png",
+        "alt": "Rate a candidate and leave a comment",
+        "width": 1440,
+        "height": 1035,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-6-thumb.webp",
+          "width": 180,
+          "height": 129
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-6.webp",
+          "width": 1080,
+          "height": 776
+        }
+      },
+      {
+        "src": "/projects/codesync/04.png",
+        "alt": "Choose a meeting action",
+        "width": 1440,
+        "height": 900,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-7-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-7.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/codesync/05.png",
+        "alt": "Open meeting tools on mobile",
+        "width": 390,
+        "height": 1091,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-8-thumb.webp",
+          "width": 50,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-8.webp",
+          "width": 390,
+          "height": 1091
+        }
+      },
+      {
+        "src": "/projects/codesync/09.png",
+        "alt": "Review the schedule on mobile",
+        "width": 390,
+        "height": 2091,
+        "thumbnail": {
+          "src": "/projects/codesync/slide-9-thumb.webp",
+          "width": 26,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/codesync/slide-9.webp",
+          "width": 390,
+          "height": 2091
+        }
+      }
+    ],
+    "section": "Portfolio",
+    "status": "Local demo · simulated sessions",
+    "focus": "How does feedback find its interview?",
+    "insight": "A Stream call ID connects the meeting to a Convex interview. Feedback stays attached to that interview even after the call ends.",
+    "steps": [
+      {
+        "label": "Schedule",
+        "path": "src/app/(root)/schedule/page.tsx",
+        "detail": "Choose a candidate, interviewers and a meeting time."
+      },
+      {
+        "label": "Link the call",
+        "path": "convex/interview.ts",
+        "detail": "The by_stream_call_id index finds the interview for a meeting. An empty call ID returns null."
+      },
+      {
+        "label": "Join",
+        "path": "src/app/(root)/meeting/[id]/page.tsx",
+        "detail": "The meeting page uses the route ID to open the call workspace."
+      },
+      {
+        "label": "Review",
+        "path": "convex/schema.ts",
+        "detail": "A comment records the interview, reviewer and rating so feedback can be grouped by session."
+      }
+    ],
+    "tint": "#bcabff",
+    "symbol": "code",
+    "headline": "The interview beyond the call",
+    "scenarios": [
+      {
+        "name": "Find session",
+        "nodes": [
+          {
+            "label": "Stream call ID",
+            "symbol": "code"
+          },
+          {
+            "label": "Convex query",
+            "symbol": "search"
+          },
+          {
+            "label": "Indexed lookup",
+            "symbol": "data"
+          },
+          {
+            "label": "Interview",
+            "symbol": "video"
+          }
+        ],
+        "result": "One shared identifier",
+        "detail": "The meeting supplies a call ID. Convex looks up the matching interview by its Stream index.",
+        "source": "convex/interview.ts",
+        "sample": "call-07 → interview-07"
+      },
+      {
+        "name": "Save feedback",
+        "nodes": [
+          {
+            "label": "Rating + note",
+            "symbol": "file"
+          },
+          {
+            "label": "Identity check",
+            "symbol": "lock"
+          },
+          {
+            "label": "Interview ID",
+            "symbol": "tag"
+          },
+          {
+            "label": "Comment saved",
+            "symbol": "file"
+          }
+        ],
+        "result": "Feedback linked",
+        "detail": "The mutation stores the authenticated reviewer’s identity alongside the interview ID, rating and note.",
+        "source": "convex/comment.ts",
+        "sample": "interview-07 · 4/5"
+      },
+      {
+        "name": "Missing ID",
+        "nodes": [
+          {
+            "label": "Meeting view",
+            "symbol": "code"
+          },
+          {
+            "label": "Convex query",
+            "symbol": "search"
+          },
+          {
+            "label": "Empty call ID",
+            "symbol": "alert"
+          },
+          {
+            "label": "Return null",
+            "symbol": "stop"
+          }
+        ],
+        "result": "No lookup",
+        "detail": "An empty call ID returns null before the database query runs.",
+        "source": "convex/interview.ts",
+        "sample": "Empty call ID → null"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "grid",
+        "label": "Interviewer",
+        "body": "The scheduler collects the candidate, participants and time.",
+        "path": "src/app/(root)/schedule/page.tsx"
+      },
+      {
+        "symbol": "code",
+        "label": "Next.js app",
+        "body": "The meeting view uses the call ID from the page route.",
+        "path": "src/app/(root)/meeting/[id]/page.tsx"
+      },
+      {
+        "symbol": "video",
+        "label": "Stream",
+        "body": "The video room is identified by the Stream call ID.",
+        "path": "src/app/(root)/meeting/[id]/page.tsx"
+      },
+      {
+        "symbol": "data",
+        "label": "Convex",
+        "body": "An index on streamCallId connects the call to an interview. Comments reference its interview ID.",
+        "path": "convex/schema.ts"
+      }
+    ],
+    "mapTitle": "One interview across two services",
+    "connections": [
+      "Schedule",
+      "Meeting",
+      "Interview ID"
+    ],
+    "home": {
+      "order": 9,
+      "title": "CodeSync (Online Interview Platform)",
+      "description": "A professional interview platform featuring video meetings, live coding collaboration, scheduling, and candidate tracking across interview stages. It combines real-time communication, robust role-based flows, and dashboard-driven management for end-to-end technical interview operations.",
+      "image": "/codesync.jpg"
+    },
+    "shortcuts": [
+      {
+        "label": "Schedule",
+        "index": 1
+      },
+      {
+        "label": "Candidate",
+        "index": 3
+      },
+      {
+        "label": "Editor",
+        "index": 4
+      },
+      {
+        "label": "Review",
+        "index": 5
+      }
+    ],
+    "cover": {
+      "src": "/projects/codesync/cover.webp",
+      "width": 640,
+      "height": 460,
+      "alt": "Review candidates by interview stage"
+    },
+    "phoneCover": {
+      "src": "/projects/codesync/phone.webp",
+      "width": 240,
+      "height": 671,
+      "alt": "Open meeting tools on mobile"
+    }
+  },
+  {
+    "title": "Easy Shop",
+    "category": "Fullstack",
+    "tags": [
+      "ReactJS",
+      "Redux",
+      "NodeJS",
+      "ExpressJS",
+      "MongoDB",
+      "Socket.IO"
+    ],
+    "githubUrl": "https://github.com/FatPat117/E-Commerce-Web",
+    "demoUrl": "https://e-commerce-web-eta-black.vercel.app/",
+    "slug": "easy-shop",
+    "desc": "A shopper places one order. Each seller gets only their part. Explore how discounts and delivery status travel between the two views.",
+    "shots": [
+      {
+        "src": "/projects/easy-shop/01.png",
+        "alt": "Discover collections and featured products",
+        "width": 1440,
+        "height": 940,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-1-thumb.webp",
+          "width": 180,
+          "height": 118
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-1.webp",
+          "width": 1080,
+          "height": 705
+        }
+      },
+      {
+        "src": "/projects/easy-shop/06.png",
+        "alt": "Search within a price range",
+        "width": 1440,
+        "height": 940,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-2-thumb.webp",
+          "width": 180,
+          "height": 118
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-2.webp",
+          "width": 1080,
+          "height": 705
+        }
+      },
+      {
+        "src": "/projects/easy-shop/02.png",
+        "alt": "Inspect a product and its variants",
+        "width": 1440,
+        "height": 940,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-3-thumb.webp",
+          "width": 180,
+          "height": 118
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-3.webp",
+          "width": 1080,
+          "height": 705
+        }
+      },
+      {
+        "src": "/projects/easy-shop/07.png",
+        "alt": "Review items before checkout",
+        "width": 1440,
+        "height": 940,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-4-thumb.webp",
+          "width": 180,
+          "height": 118
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-4.webp",
+          "width": 1080,
+          "height": 705
+        }
+      },
+      {
+        "src": "/projects/easy-shop/03.png",
+        "alt": "Edit the seller catalog",
+        "width": 1440,
+        "height": 940,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-5-thumb.webp",
+          "width": 180,
+          "height": 118
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-5.webp",
+          "width": 1080,
+          "height": 705
+        }
+      },
+      {
+        "src": "/projects/easy-shop/04.png",
+        "alt": "Review marketplace activity",
+        "width": 1440,
+        "height": 1291,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-6-thumb.webp",
+          "width": 156,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-6.webp",
+          "width": 1080,
+          "height": 968
+        }
+      },
+      {
+        "src": "/projects/easy-shop/05.png",
+        "alt": "Browse the mobile storefront",
+        "width": 390,
+        "height": 844,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-7-thumb.webp",
+          "width": 65,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-7.webp",
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "src": "/projects/easy-shop/08.png",
+        "alt": "Inspect product options on mobile",
+        "width": 390,
+        "height": 844,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-8-thumb.webp",
+          "width": 65,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-8.webp",
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "src": "/projects/easy-shop/09.png",
+        "alt": "Check the mobile cart",
+        "width": 390,
+        "height": 844,
+        "thumbnail": {
+          "src": "/projects/easy-shop/slide-9-thumb.webp",
+          "width": 65,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/easy-shop/slide-9.webp",
+          "width": 390,
+          "height": 844
+        }
+      }
+    ],
+    "section": "Portfolio",
+    "status": "Local demo · sample store",
+    "focus": "One cart, two sellers",
+    "insight": "Each seller order references the same customer order. The delivery summary combines the status of those separate records.",
+    "steps": [
+      {
+        "label": "Browse",
+        "path": "backend/routes/home/homeRoutes.js",
+        "detail": "The storefront requests product collections and individual product details."
+      },
+      {
+        "label": "Build a cart",
+        "path": "backend/routes/home/cartRoutes.js",
+        "detail": "Cart routes handle line items as shoppers adjust their selection."
+      },
+      {
+        "label": "Place order",
+        "path": "backend/controllers/order/orderControllers.js",
+        "detail": "place_order creates a customer order and inserts the corresponding seller records with AuthOrder.insertMany."
+      },
+      {
+        "label": "Allocate the voucher",
+        "path": "backend/utils/orderPricing.js",
+        "detail": "Each group except the last gets its proportional share rounded down. The last seller receives the remainder so the shares add up to the integer discount."
+      },
+      {
+        "label": "Track status",
+        "path": "backend/routes/order/orderRoutes.js",
+        "detail": "GET /get-order/:customerId/:status lists orders by status. The detail route reads one order ID."
+      }
+    ],
+    "tint": "#ffd065",
+    "symbol": "cart",
+    "headline": "One checkout, multiple sellers",
+    "scenarios": [
+      {
+        "name": "Split order",
+        "nodes": [
+          {
+            "label": "Customer cart",
+            "symbol": "cart"
+          },
+          {
+            "label": "Customer order",
+            "symbol": "receipt"
+          },
+          {
+            "label": "Seller groups",
+            "symbol": "branch"
+          },
+          {
+            "label": "Seller orders",
+            "symbol": "list"
+          }
+        ],
+        "result": "One shared order ID",
+        "detail": "Each seller group produces its own order with a reference to the customer order. A two-seller cart produces two seller records.",
+        "source": "backend/controllers/order/orderControllers.js",
+        "sample": "1 cart → 2 seller orders"
+      },
+      {
+        "name": "Apply discount",
+        "nodes": [
+          {
+            "label": "Group subtotal",
+            "symbol": "cart"
+          },
+          {
+            "label": "Discount share",
+            "symbol": "percent"
+          },
+          {
+            "label": "Zero floor",
+            "symbol": "floor"
+          },
+          {
+            "label": "Seller price",
+            "symbol": "receipt"
+          }
+        ],
+        "result": "No negative totals",
+        "detail": "For a cart worth 100, seller A accounts for 80 and seller B for 20. The first share rounds down. Seller B receives the remainder of the discount.",
+        "source": "backend/utils/orderPricing.js"
+      },
+      {
+        "name": "Track delivery",
+        "nodes": [
+          {
+            "label": "Seller orders",
+            "symbol": "cart"
+          },
+          {
+            "label": "Read statuses",
+            "symbol": "search"
+          },
+          {
+            "label": "All delivered",
+            "symbol": "done"
+          },
+          {
+            "label": "Customer order",
+            "symbol": "receipt"
+          }
+        ],
+        "result": "Delivered",
+        "detail": "The aggregation marks the customer order delivered only when every seller order has that status.",
+        "source": "backend/controllers/order/orderControllers.js",
+        "sample": "2 of 2 delivered"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "cart",
+        "label": "Shopping cart",
+        "body": "The shopper builds a cart that can include multiple seller groups.",
+        "path": "backend/routes/home/cartRoutes.js"
+      },
+      {
+        "symbol": "server",
+        "label": "Order controller",
+        "body": "The server calculates the total, splits the voucher discount and prepares the seller records.",
+        "path": "backend/controllers/order/orderControllers.js"
+      },
+      {
+        "symbol": "file",
+        "label": "CustomerOrder",
+        "body": "One order holds the customer total, shipping information and delivery status.",
+        "path": "backend/controllers/order/orderControllers.js"
+      },
+      {
+        "symbol": "data",
+        "label": "AuthOrder",
+        "body": "Each seller record stores that seller’s products and links back to the customer order ID.",
+        "path": "backend/controllers/order/orderControllers.js"
+      }
+    ],
+    "mapTitle": "One customer order, many seller orders",
+    "connections": [
+      "Place order",
+      "Parent",
+      "Per seller"
+    ],
+    "home": {
+      "order": 4,
+      "title": "Easy Shop (E-commerce Platform)",
+      "description": "An e-commerce platform with role-based workflows for users, sellers, and admins, including product management, order handling, and account-level permissions. It is designed to mirror real marketplace operations while keeping performance and UI usability in balance.",
+      "image": "/e-commerce.png"
+    },
+    "shortcuts": [
+      {
+        "label": "Shopper",
+        "index": 0
+      },
+      {
+        "label": "Seller",
+        "index": 4
+      },
+      {
+        "label": "Admin",
+        "index": 5
+      }
+    ],
+    "control": {
+      "type": "voucher",
+      "label": "Voucher",
+      "subtotals": [
+        80,
+        20
+      ],
+      "initial": 13,
+      "scenario": 1
+    },
+    "cover": {
+      "src": "/projects/easy-shop/cover.webp",
+      "width": 640,
+      "height": 418,
+      "alt": "Discover collections and featured products"
+    },
+    "phoneCover": {
+      "src": "/projects/easy-shop/phone.webp",
+      "width": 240,
+      "height": 519,
+      "alt": "Browse the mobile storefront"
+    }
+  },
+  {
+    "title": "Spotify API",
+    "category": "Backend",
+    "tags": [
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "Cloudinary"
+    ],
+    "githubUrl": "https://github.com/FatPat117/Spotify-Clone-API",
+    "slug": "spotify-api",
+    "desc": "Trace an admin upload from audio and cover art to the artist’s catalog and an optional album.",
+    "shots": [],
+    "section": "Portfolio",
+    "status": "Source walkthrough · standalone API",
+    "focus": "Who can add a track?",
+    "insight": "POST /api/songs saves the song, artist and optional album separately. If a later write fails, earlier records may already exist.",
+    "steps": [
+      {
+        "label": "Check access",
+        "path": "src/middlewares/auth.js",
+        "detail": "Verify the bearer token and load the user. A non-admin receives 403 before file processing."
+      },
+      {
+        "label": "Stage media",
+        "path": "src/routes/songRoutes.js",
+        "detail": "Accept one audio file and one cover image through the song upload middleware."
+      },
+      {
+        "label": "Find artist",
+        "path": "src/controllers/songController.js",
+        "detail": "Validate the artist ID before uploading. An unknown artist returns 404."
+      },
+      {
+        "label": "Upload files",
+        "path": "src/utils/cloudinaryUpload.js",
+        "detail": "Upload audio and artwork separately and remove each temporary file after the attempt."
+      },
+      {
+        "label": "Update catalog",
+        "path": "src/controllers/songController.js",
+        "detail": "Save the new song and append its ID to the artist and optional album before returning 201."
+      }
+    ],
+    "tint": "#8ff179",
+    "symbol": "wave",
+    "headline": "A song belongs in more than one place",
+    "scenarios": [
+      {
+        "name": "With album",
+        "nodes": [
+          {
+            "label": "Admin check",
+            "symbol": "lock"
+          },
+          {
+            "label": "Media upload",
+            "symbol": "upload"
+          },
+          {
+            "label": "Song + artist",
+            "symbol": "wave"
+          },
+          {
+            "label": "Album update",
+            "symbol": "data"
+          }
+        ],
+        "result": "201 · Track created",
+        "detail": "After checking the artist, the controller uploads both files, creates the song and updates the artist and album in separate writes.",
+        "source": "src/controllers/songController.js",
+        "sample": "Song → artist + album"
+      },
+      {
+        "name": "Listener",
+        "nodes": [
+          {
+            "label": "Bearer token",
+            "symbol": "lock"
+          },
+          {
+            "label": "User loaded",
+            "symbol": "person"
+          },
+          {
+            "label": "Admin check",
+            "symbol": "lock"
+          },
+          {
+            "label": "Access denied",
+            "symbol": "stop"
+          }
+        ],
+        "result": "403 · Admin only",
+        "detail": "The role check runs before Multer accepts the audio and cover files.",
+        "source": "src/middlewares/auth.js",
+        "sample": "Listener · no upload"
+      },
+      {
+        "name": "Unknown artist",
+        "nodes": [
+          {
+            "label": "Admin check",
+            "symbol": "lock"
+          },
+          {
+            "label": "Multer",
+            "symbol": "upload"
+          },
+          {
+            "label": "Artist lookup",
+            "symbol": "data"
+          },
+          {
+            "label": "No match",
+            "symbol": "stop"
+          }
+        ],
+        "result": "404 · Artist not found",
+        "detail": "A valid but unknown artist ID stops the handler before it calls Cloudinary.",
+        "source": "src/controllers/songController.js",
+        "sample": "Artist lookup failed"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "lock",
+        "label": "JWT + role",
+        "body": "The admin gate precedes audio and cover upload middleware.",
+        "path": "src/routes/songRoutes.js"
+      },
+      {
+        "symbol": "wave",
+        "label": "Song handler",
+        "body": "The controller checks the artist and creates the song after the media uploads.",
+        "path": "src/controllers/songController.js"
+      },
+      {
+        "symbol": "cloud",
+        "label": "Cloudinary",
+        "body": "Separate uploads return the audio URL and cover image URL.",
+        "path": "src/utils/cloudinaryUpload.js"
+      },
+      {
+        "symbol": "data",
+        "label": "MongoDB",
+        "body": "Artist and optional album records store the new song ID. These writes happen in sequence.",
+        "path": "src/controllers/songController.js"
+      }
+    ],
+    "mapTitle": "Where a song is stored",
+    "connections": [
+      "Admin only",
+      "Audio + art",
+      "References"
+    ],
+    "home": {
+      "order": 5,
+      "title": "Spotify Clone Services",
+      "description": "A Spotify-style service layer supporting authentication, media uploads, and complete music domain management across songs, artists, albums, and playlists. The design focuses on clear resource relationships, secure access control, and production-oriented media workflows.",
+      "image": "/spotify-api.jpg"
+    },
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/spotify-api/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "Spotify API · A song belongs in more than one place"
+    },
+    "control": {
+      "type": "checks",
+      "labels": [
+        "Admin role",
+        "Known artist"
+      ],
+      "presets": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "priority": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "title": "Comfy Store",
+    "category": "Frontend",
+    "tags": [
+      "React",
+      "TailwindCSS",
+      "DaisyUI"
+    ],
+    "githubUrl": "https://github.com/FatPat117/Comfy_Store",
+    "demoUrl": "https://react-vite-comfy-store-v2.netlify.app/",
+    "slug": "comfy",
+    "control": {
+      "type": "layout",
+      "scenario": 1
+    },
+    "desc": "Narrow a furniture collection by budget and shipping, then switch perspectives to compare your choices.",
+    "shots": [
+      {
+        "src": "/projects/comfy/01.png",
+        "alt": "Enter the furniture storefront",
+        "width": 1440,
+        "height": 920,
+        "thumbnail": {
+          "src": "/projects/comfy/slide-1-thumb.webp",
+          "width": 180,
+          "height": 115
+        },
+        "preview": {
+          "src": "/projects/comfy/slide-1.webp",
+          "width": 1080,
+          "height": 690
+        }
+      },
+      {
+        "src": "/projects/comfy/02.png",
+        "alt": "Narrow down the product catalog",
+        "width": 1440,
+        "height": 920,
+        "thumbnail": {
+          "src": "/projects/comfy/slide-2-thumb.webp",
+          "width": 180,
+          "height": 115
+        },
+        "preview": {
+          "src": "/projects/comfy/slide-2.webp",
+          "width": 1080,
+          "height": 690
+        }
+      },
+      {
+        "src": "/Comfy.png",
+        "alt": "Explore the dark theme",
+        "width": 1742,
+        "height": 945,
+        "thumbnail": {
+          "src": "/projects/comfy/slide-3-thumb.webp",
+          "width": 180,
+          "height": 98
+        },
+        "preview": {
+          "src": "/projects/comfy/slide-3.webp",
+          "width": 1080,
+          "height": 586
+        }
+      }
+    ],
+    "section": "Portfolio",
+    "status": "Public demo · archived dark theme",
+    "focus": "How shoppers compare products",
+    "insight": "The same product selection can appear as a grid or list. The filter controls stay available above both layouts.",
+    "steps": [
+      {
+        "label": "Filter",
+        "path": "src/components/Filters.jsx",
+        "detail": "Narrow the results by category, company, price and shipping."
+      },
+      {
+        "label": "Compare",
+        "path": "src/components/ProductsContainer.jsx",
+        "detail": "Switch between image-led cards and a list of results."
+      },
+      {
+        "label": "Choose",
+        "path": "src/pages/SingleProduct.jsx",
+        "detail": "Open the selected item and choose the options for a cart entry."
+      },
+      {
+        "label": "Review",
+        "path": "src/components/CartTotal.jsx",
+        "detail": "Check the order total before moving to checkout."
+      }
+    ],
+    "tint": "#9ccfff",
+    "symbol": "grid",
+    "headline": "A catalog built for comparison",
+    "scenarios": [
+      {
+        "name": "Filter",
+        "nodes": [
+          {
+            "label": "Catalog",
+            "symbol": "data"
+          },
+          {
+            "label": "Category",
+            "symbol": "tag"
+          },
+          {
+            "label": "Price range",
+            "symbol": "filter"
+          },
+          {
+            "label": "Results",
+            "symbol": "grid"
+          }
+        ],
+        "result": "A shorter list",
+        "detail": "The filters include company and shipping options alongside category and price.",
+        "source": "src/components/Filters.jsx",
+        "sample": "Category + price"
+      },
+      {
+        "name": "Compare",
+        "nodes": [
+          {
+            "label": "Results",
+            "symbol": "grid"
+          },
+          {
+            "label": "Layout control",
+            "symbol": "grid"
+          },
+          {
+            "label": "List view",
+            "symbol": "list"
+          },
+          {
+            "label": "Product detail",
+            "symbol": "file"
+          }
+        ],
+        "result": "Two views",
+        "detail": "The product container lets shoppers choose a grid or a list before opening a product.",
+        "source": "src/components/ProductsContainer.jsx",
+        "sample": "Grid ⇄ list"
+      },
+      {
+        "name": "Cart",
+        "nodes": [
+          {
+            "label": "Product detail",
+            "symbol": "file"
+          },
+          {
+            "label": "Options",
+            "symbol": "filter"
+          },
+          {
+            "label": "Cart items",
+            "symbol": "cart"
+          },
+          {
+            "label": "Cart total",
+            "symbol": "receipt"
+          }
+        ],
+        "result": "Review before checkout",
+        "detail": "The cart brings the selected items and order total together.",
+        "source": "src/components/CartTotal.jsx",
+        "sample": "Items + shipping"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "grid",
+        "label": "Filters",
+        "body": "Category, company, price and shipping controls narrow the catalog.",
+        "path": "src/components/Filters.jsx"
+      },
+      {
+        "symbol": "code",
+        "label": "Products page",
+        "body": "Product results and controls share a page.",
+        "path": "src/pages/Products.jsx"
+      },
+      {
+        "symbol": "grid",
+        "label": "Grid or list",
+        "body": "The product container switches between the two results layouts.",
+        "path": "src/components/ProductsContainer.jsx"
+      },
+      {
+        "symbol": "cart",
+        "label": "Product detail",
+        "body": "A shopper opens an item to select options for the cart.",
+        "path": "src/pages/SingleProduct.jsx"
+      }
+    ],
+    "mapTitle": "How the catalog presents results",
+    "connections": [
+      "Filter",
+      "Browse",
+      "Select"
+    ],
+    "home": {
+      "order": 1,
+      "title": "Comfy Store",
+      "description": "A modern e-commerce experience with product browsing, category filtering, cart flow, and a polished responsive UI. The project focuses on clean component architecture, reusable styling patterns, and smooth user interactions for shopping journeys.",
+      "image": "/Comfy.png"
+    },
+    "shortcuts": [
+      {
+        "label": "Light theme",
+        "index": 0
+      },
+      {
+        "label": "Dark theme",
+        "index": 2
+      }
+    ],
+    "cover": {
+      "src": "/projects/comfy/cover.webp",
+      "width": 640,
+      "height": 409,
+      "alt": "Enter the furniture storefront"
+    }
+  },
+  {
+    "title": "Chat App",
+    "category": "Fullstack",
+    "tags": [
+      "React",
+      "TailwindCSS",
+      "Node.js",
+      "Socket.io",
+      "JWT"
+    ],
+    "githubUrl": "https://github.com/FatPat117/Chat_App",
+    "demoUrl": "https://chat-app-hih7.onrender.com/login",
+    "slug": "chat",
+    "desc": "Open a saved conversation and see where live messages and online presence fit in.",
+    "shots": [
+      {
+        "src": "/ChatApp.png",
+        "alt": "Conversation picker · existing project image",
+        "width": 1990,
+        "height": 1035,
+        "thumbnail": {
+          "src": "/projects/chat/slide-1-thumb.webp",
+          "width": 180,
+          "height": 94
+        },
+        "preview": {
+          "src": "/projects/chat/slide-1.webp",
+          "width": 1080,
+          "height": 562
+        }
+      },
+      {
+        "src": "/projects/chat/02.png",
+        "alt": "Sign in to Chatty",
+        "width": 1440,
+        "height": 920,
+        "thumbnail": {
+          "src": "/projects/chat/slide-2-thumb.webp",
+          "width": 180,
+          "height": 115
+        },
+        "preview": {
+          "src": "/projects/chat/slide-2.webp",
+          "width": 1080,
+          "height": 690
+        }
+      },
+      {
+        "src": "/projects/chat/03.png",
+        "alt": "Create an account",
+        "width": 1440,
+        "height": 920,
+        "thumbnail": {
+          "src": "/projects/chat/slide-3-thumb.webp",
+          "width": 180,
+          "height": 115
+        },
+        "preview": {
+          "src": "/projects/chat/slide-3.webp",
+          "width": 1080,
+          "height": 690
+        }
+      }
+    ],
+    "section": "Portfolio",
+    "status": "Public demo · archived conversation list",
+    "focus": "How a conversation stays current",
+    "insight": "The message controller handles conversation history. The socket layer maintains the link to connected users.",
+    "steps": [
+      {
+        "label": "Sign in",
+        "path": "backend/src/controllers/authControllers.js",
+        "detail": "Account registration and login share the authentication controller."
+      },
+      {
+        "label": "Connect",
+        "path": "backend/src/libraries/socket.js",
+        "detail": "The socket layer tracks connected users for presence updates."
+      },
+      {
+        "label": "Read history",
+        "path": "backend/src/controllers/messageControllers.js",
+        "detail": "Selecting a contact loads the messages for the conversation."
+      },
+      {
+        "label": "Send",
+        "path": "backend/src/controllers/messageControllers.js",
+        "detail": "The message handler saves the entry and can deliver it to a connected recipient."
+      }
+    ],
+    "tint": "#ffb47a",
+    "symbol": "chat",
+    "headline": "A conversation across sessions",
+    "scenarios": [
+      {
+        "name": "History",
+        "nodes": [
+          {
+            "label": "Select contact",
+            "symbol": "chat"
+          },
+          {
+            "label": "Message request",
+            "symbol": "search"
+          },
+          {
+            "label": "Database",
+            "symbol": "data"
+          },
+          {
+            "label": "Conversation",
+            "symbol": "chat"
+          }
+        ],
+        "result": "Saved messages",
+        "detail": "Opening a conversation retrieves the messages shared by the two participants.",
+        "source": "backend/src/controllers/messageControllers.js",
+        "sample": "Load conversation"
+      },
+      {
+        "name": "Live message",
+        "nodes": [
+          {
+            "label": "Send message",
+            "symbol": "chat"
+          },
+          {
+            "label": "Save message",
+            "symbol": "data"
+          },
+          {
+            "label": "Online recipient",
+            "symbol": "person"
+          },
+          {
+            "label": "Socket event",
+            "symbol": "network"
+          }
+        ],
+        "result": "Live delivery",
+        "detail": "For a connected recipient, the message can also travel over the socket connection.",
+        "source": "backend/src/controllers/messageControllers.js",
+        "sample": "newMessage → recipient"
+      },
+      {
+        "name": "Presence",
+        "nodes": [
+          {
+            "label": "User connects",
+            "symbol": "chat"
+          },
+          {
+            "label": "Socket.IO",
+            "symbol": "network"
+          },
+          {
+            "label": "Connection map",
+            "symbol": "network"
+          },
+          {
+            "label": "Online users",
+            "symbol": "person"
+          }
+        ],
+        "result": "Who is online?",
+        "detail": "Socket.IO broadcasts getOnlineUsers when users connect or disconnect.",
+        "source": "backend/src/libraries/socket.js",
+        "sample": "getOnlineUsers"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "chat",
+        "label": "Conversation",
+        "body": "The selected contact identifies the recipient of a new message.",
+        "path": "backend/src/controllers/messageControllers.js"
+      },
+      {
+        "symbol": "server",
+        "label": "Message handler",
+        "body": "The handler creates a record before checking for a connected recipient.",
+        "path": "backend/src/controllers/messageControllers.js"
+      },
+      {
+        "symbol": "data",
+        "label": "Message model",
+        "body": "The conversation history query retrieves messages for the two participants.",
+        "path": "backend/src/controllers/messageControllers.js"
+      },
+      {
+        "symbol": "network",
+        "label": "Socket.IO",
+        "body": "The server uses the recipient socket ID to emit newMessage when a connection is available.",
+        "path": "backend/src/libraries/socket.js"
+      }
+    ],
+    "mapTitle": "Saved conversations and live delivery",
+    "connections": [
+      "Send",
+      "Persist",
+      "Deliver"
+    ],
+    "home": {
+      "order": 2,
+      "title": "Chat app",
+      "description": "A real-time messaging platform with secure JWT authentication, live conversations using Socket.io, and a responsive interface for one-to-one communication. It includes modern UI components, session handling, and a scalable structure for extending social features.",
+      "image": "/ChatApp.png"
+    },
+    "shortcuts": [
+      {
+        "label": "Contacts",
+        "index": 0
+      },
+      {
+        "label": "Login",
+        "index": 1
+      },
+      {
+        "label": "Sign up",
+        "index": 2
+      }
+    ],
+    "cover": {
+      "src": "/projects/chat/cover.webp",
+      "width": 640,
+      "height": 333,
+      "alt": "Conversation picker · existing project image"
+    }
+  },
+  {
+    "title": "Microservice Chat",
+    "category": "Backend",
+    "tags": [
+      "Node.js",
+      "TypeScript",
+      "Microservices",
+      "Docker",
+      "API Gateway"
+    ],
+    "githubUrl": "https://github.com/FatPat117/Microservice-chat-app-be",
+    "slug": "microservices",
+    "desc": "Explore the dependencies declared for Gateway, Auth, User and Chat in Docker Compose.",
+    "shots": [],
+    "section": "Portfolio",
+    "status": "Compose configuration · service implementations missing",
+    "focus": "What does each service depend on?",
+    "insight": "Compose declares startup dependencies. The service code is missing from this checkout, so HTTP routes and message delivery cannot be verified.",
+    "steps": [
+      {
+        "label": "Workspace",
+        "path": "pnpm-workspace.yaml",
+        "detail": "The workspace includes services/* and packages/*. Only shared package code is present in this snapshot."
+      },
+      {
+        "label": "Gateway",
+        "path": "docker-compose.yml",
+        "detail": "The gateway declares Auth and User as dependencies. This does not specify HTTP routes."
+      },
+      {
+        "label": "Identity",
+        "path": "docker-compose.yml",
+        "detail": "Auth depends on MySQL and RabbitMQ. User depends on PostgreSQL and RabbitMQ."
+      },
+      {
+        "label": "Chat",
+        "path": "docker-compose.yml",
+        "detail": "MongoDB, Redis and RabbitMQ are declared dependencies. The event payload and delivery rules remain unverified."
+      }
+    ],
+    "tint": "#c5a4ff",
+    "symbol": "network",
+    "headline": "Four services, one shared broker",
+    "scenarios": [
+      {
+        "name": "Gateway",
+        "nodes": [
+          {
+            "label": "Gateway",
+            "symbol": "server"
+          },
+          {
+            "label": "Auth service",
+            "symbol": "lock"
+          },
+          {
+            "label": "User service",
+            "symbol": "server"
+          }
+        ],
+        "result": "Two direct dependencies",
+        "detail": "Compose lists Auth and User for the gateway. This declaration alone does not establish a request route.",
+        "source": "docker-compose.yml",
+        "branchAfter": 1,
+        "sample": "2 dependencies"
+      },
+      {
+        "name": "Auth",
+        "nodes": [
+          {
+            "label": "Auth service",
+            "symbol": "lock"
+          },
+          {
+            "label": "MySQL",
+            "symbol": "data"
+          },
+          {
+            "label": "RabbitMQ",
+            "symbol": "network"
+          }
+        ],
+        "result": "Identity storage and messaging",
+        "detail": "The auth-db container runs MySQL. The broker is shared with User and Chat.",
+        "source": "docker-compose.yml",
+        "branchAfter": 1,
+        "sample": "2 dependencies"
+      },
+      {
+        "name": "User",
+        "nodes": [
+          {
+            "label": "User service",
+            "symbol": "server"
+          },
+          {
+            "label": "PostgreSQL",
+            "symbol": "data"
+          },
+          {
+            "label": "RabbitMQ",
+            "symbol": "network"
+          }
+        ],
+        "result": "A separate database",
+        "detail": "The user-db container runs PostgreSQL. User also lists the broker as a dependency.",
+        "source": "docker-compose.yml",
+        "branchAfter": 1,
+        "sample": "2 dependencies"
+      },
+      {
+        "name": "Chat",
+        "nodes": [
+          {
+            "label": "Chat service",
+            "symbol": "server"
+          },
+          {
+            "label": "MongoDB",
+            "symbol": "data"
+          },
+          {
+            "label": "Redis",
+            "symbol": "data"
+          },
+          {
+            "label": "RabbitMQ",
+            "symbol": "network"
+          }
+        ],
+        "result": "Three direct dependencies",
+        "detail": "All three containers are named in depends_on. The repository lacks the Chat implementation needed to trace an actual message.",
+        "source": "docker-compose.yml",
+        "branchAfter": 1,
+        "sample": "3 dependencies"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "lock",
+        "label": "Auth",
+        "body": "Auth declares both MySQL and RabbitMQ as dependencies.",
+        "path": "docker-compose.yml"
+      },
+      {
+        "symbol": "network",
+        "label": "RabbitMQ",
+        "body": "These lines show shared Compose dependencies. Event types and delivery guarantees are unknown.",
+        "path": "docker-compose.yml"
+      },
+      {
+        "symbol": "server",
+        "label": "User",
+        "body": "The User service depends on PostgreSQL and the same RabbitMQ broker.",
+        "path": "docker-compose.yml"
+      },
+      {
+        "symbol": "chat",
+        "label": "Chat",
+        "body": "Chat lists Redis and MongoDB alongside the shared broker.",
+        "path": "docker-compose.yml"
+      }
+    ],
+    "mapTitle": "Which services share the broker?",
+    "connections": [
+      "Depends on",
+      "Required by",
+      "Required by"
+    ],
+    "home": {
+      "order": 8,
+      "title": "Microservice Chat App",
+      "description": "A chat platform built on microservice architecture with dedicated services, shared packages, and gateway-based communication. It demonstrates service separation, containerized deployment, and TypeScript workspace organization for scalable distributed development.",
+      "image": "/microservice-chat-app.jpg"
+    },
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/microservices/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "Microservice Chat · Four services, one shared broker"
+    }
+  },
+  {
+    "title": "RestaurantWeb",
+    "category": "Frontend",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zustand"
+    ],
+    "githubUrl": "https://github.com/duynhan935/SE347",
+    "slug": "restaurant",
+    "desc": "Customers browse menus and place orders. Merchants manage orders and reports, while administrators oversee the platform.",
+    "shots": [
+      {
+        "src": "/restaurant.jpg",
+        "alt": "Project cover · illustrative artwork",
+        "width": 1024,
+        "height": 572,
+        "thumbnail": {
+          "src": "/projects/restaurant/slide-1-thumb.webp",
+          "width": 180,
+          "height": 101
+        },
+        "preview": {
+          "src": "/projects/restaurant/slide-1.webp",
+          "width": 1024,
+          "height": 572
+        }
+      },
+      {
+        "src": "/projects/restaurant/02.svg",
+        "alt": "Customer journey · diagram",
+        "width": 1200,
+        "height": 720,
+        "thumbnail": {
+          "src": "/projects/restaurant/slide-2-thumb.webp",
+          "width": 180,
+          "height": 108
+        },
+        "preview": {
+          "src": "/projects/restaurant/slide-2.webp",
+          "width": 1080,
+          "height": 648
+        }
+      },
+      {
+        "src": "/projects/restaurant/03.svg",
+        "alt": "Merchant workspace · diagram",
+        "width": 1200,
+        "height": 720,
+        "thumbnail": {
+          "src": "/projects/restaurant/slide-3-thumb.webp",
+          "width": 180,
+          "height": 108
+        },
+        "preview": {
+          "src": "/projects/restaurant/slide-3.webp",
+          "width": 1080,
+          "height": 648
+        }
+      }
+    ],
+    "section": "Portfolio",
+    "status": "SE347 · Team project · Illustrations",
+    "tint": "#7ee4cb",
+    "symbol": "cart",
+    "headline": "Ordering and restaurant management",
+    "team": true,
+    "home": {
+      "order": 7,
+      "title": "RestaurantWeb",
+      "description": "A multi-role restaurant ordering system with customer, merchant, and admin experiences, real-time notifications, chat, and payment integration. The project highlights complex dashboard flows, modular UI architecture, and strong state management in a production-like app setup.",
+      "image": "/restaurant.jpg"
+    },
+    "shortcuts": [
+      {
+        "label": "Overview",
+        "index": 0
+      },
+      {
+        "label": "Customer",
+        "index": 1
+      },
+      {
+        "label": "Merchant",
+        "index": 2
+      }
+    ],
+    "cover": {
+      "src": "/projects/restaurant/cover.webp",
+      "width": 640,
+      "height": 358,
+      "alt": "Project cover · illustrative artwork"
+    }
+  },
+  {
+    "slug": "codeflex",
+    "shots": [
+      {
+        "src": "/projects/codeflex/01.png",
+        "alt": "Discover the voice coach",
+        "width": 1440,
+        "height": 900,
+        "thumbnail": {
+          "src": "/projects/codeflex/slide-1-thumb.webp",
+          "width": 180,
+          "height": 113
+        },
+        "preview": {
+          "src": "/projects/codeflex/slide-1.webp",
+          "width": 1080,
+          "height": 675
+        }
+      },
+      {
+        "src": "/projects/codeflex/02.png",
+        "alt": "Read a sample workout and meal plan",
+        "width": 1440,
+        "height": 1048,
+        "thumbnail": {
+          "src": "/projects/codeflex/slide-2-thumb.webp",
+          "width": 180,
+          "height": 131
+        },
+        "preview": {
+          "src": "/projects/codeflex/slide-2.webp",
+          "width": 1080,
+          "height": 786
+        }
+      },
+      {
+        "src": "/projects/codeflex/03.png",
+        "alt": "Explore the mobile landing page",
+        "width": 390,
+        "height": 844,
+        "thumbnail": {
+          "src": "/projects/codeflex/slide-3-thumb.webp",
+          "width": 65,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/codeflex/slide-3.webp",
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "src": "/projects/codeflex/04.png",
+        "alt": "Compare exercises on a narrow screen",
+        "width": 390,
+        "height": 1724,
+        "thumbnail": {
+          "src": "/projects/codeflex/slide-4-thumb.webp",
+          "width": 32,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/codeflex/slide-4.webp",
+          "width": 390,
+          "height": 1724
+        }
+      }
+    ],
+    "title": "CodeFlex",
+    "githubUrl": "https://github.com/FatPat117/CodeFlex",
+    "sourceUnavailable": true,
+    "category": "Fullstack",
+    "tags": [
+      "Next.js",
+      "Clerk",
+      "Vapi",
+      "Convex"
+    ],
+    "desc": "Explore the voice interface and see how the client keeps partial speech out of the conversation.",
+    "section": "Additional",
+    "status": "Local preview · sample plans and simulated voice client",
+    "focus": "What appears in the transcript?",
+    "insight": "Only final transcript events enter the conversation. The program detail page reads sample plans from USER_PROGRAMS. Live plan generation remains unverified.",
+    "steps": [
+      {
+        "label": "Initialize",
+        "path": "src/lib/vapi.ts",
+        "detail": "Create the voice client used by the program screen."
+      },
+      {
+        "label": "Listen",
+        "path": "src/app/generate-program/page.tsx",
+        "detail": "Call events update the active, ended and error states. Speech events control the speaking indicator."
+      },
+      {
+        "label": "Transcribe",
+        "path": "src/app/generate-program/page.tsx",
+        "detail": "Ignore partial transcripts to avoid repeated fragments. Each final line is labeled You or Coach."
+      },
+      {
+        "label": "Explore samples",
+        "path": "src/app/programs/[id]/page.tsx",
+        "detail": "The independent detail screen looks up a workout and diet by program ID."
+      }
+    ],
+    "tint": "#5be5ff",
+    "symbol": "wave",
+    "headline": "A coach that waits for the full sentence",
+    "scenarios": [
+      {
+        "name": "Final speech",
+        "nodes": [
+          {
+            "label": "Vapi event",
+            "symbol": "network"
+          },
+          {
+            "label": "Final text",
+            "symbol": "file"
+          },
+          {
+            "label": "Speaker label",
+            "symbol": "person"
+          },
+          {
+            "label": "Conversation",
+            "symbol": "chat"
+          }
+        ],
+        "result": "One new line",
+        "detail": "A nonempty final transcript is labeled You or Coach and appended to the visible messages.",
+        "source": "src/app/generate-program/page.tsx",
+        "sample": "You — My goal is strength."
+      },
+      {
+        "name": "Partial speech",
+        "nodes": [
+          {
+            "label": "Vapi event",
+            "symbol": "network"
+          },
+          {
+            "label": "Partial text",
+            "symbol": "file"
+          },
+          {
+            "label": "Filter",
+            "symbol": "filter"
+          },
+          {
+            "label": "Ignore event",
+            "symbol": "stop"
+          }
+        ],
+        "result": "No new line",
+        "detail": "The listener skips interim transcripts so partial phrases do not appear as separate messages.",
+        "source": "src/app/generate-program/page.tsx",
+        "sample": "“My goal is…” · ignored"
+      },
+      {
+        "name": "Call error",
+        "nodes": [
+          {
+            "label": "Client error",
+            "symbol": "wave"
+          },
+          {
+            "label": "Error state",
+            "symbol": "alert"
+          },
+          {
+            "label": "Stop call",
+            "symbol": "stop"
+          },
+          {
+            "label": "Retry option",
+            "symbol": "retry"
+          }
+        ],
+        "result": "Recovery in the UI",
+        "detail": "The error handler clears the speaking state and attempts to stop the call. The screen offers a retry.",
+        "source": "src/app/generate-program/page.tsx",
+        "sample": "Call interrupted · retry"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "wave",
+        "label": "Vapi client",
+        "body": "The program page creates the voice client and subscribes to call events.",
+        "path": "src/lib/vapi.ts"
+      },
+      {
+        "symbol": "code",
+        "label": "React listeners",
+        "body": "Call, speech and transcript handlers update separate pieces of UI state.",
+        "path": "src/app/generate-program/page.tsx"
+      },
+      {
+        "symbol": "video",
+        "label": "Call controls",
+        "body": "Call start, end and error events determine which controls are visible.",
+        "path": "src/app/generate-program/page.tsx"
+      },
+      {
+        "symbol": "chat",
+        "label": "Transcript",
+        "body": "Only final, nonempty transcripts become speaker-labeled lines.",
+        "path": "src/app/generate-program/page.tsx"
+      }
+    ],
+    "mapTitle": "From voice events to visible text",
+    "connections": [
+      "Events",
+      "Call state",
+      "Final text"
+    ],
+    "shortcuts": [
+      {
+        "label": "Desktop",
+        "index": 0
+      },
+      {
+        "label": "Plan",
+        "index": 1
+      },
+      {
+        "label": "Mobile",
+        "index": 2
+      }
+    ],
+    "control": {
+      "type": "transcript",
+      "label": "Coach event",
+      "choices": [
+        "Final speech",
+        "Partial speech",
+        "Call error"
+      ]
+    },
+    "cover": {
+      "src": "/projects/codeflex/cover.webp",
+      "width": 640,
+      "height": 400,
+      "alt": "Discover the voice coach"
+    },
+    "phoneCover": {
+      "src": "/projects/codeflex/phone.webp",
+      "width": 240,
+      "height": 519,
+      "alt": "Explore the mobile landing page"
+    }
+  },
+  {
+    "slug": "checkout",
+    "shots": [],
+    "title": "Next.js Ecommerce",
+    "githubUrl": "https://github.com/FatPat117/Nextjs-Ecommerce",
+    "category": "Fullstack",
+    "tags": [
+      "Next.js",
+      "Prisma",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "desc": "Compare what happens when a shopper returns from Stripe with what happens when the payment webhook arrives.",
+    "section": "Additional",
+    "status": "Source walkthrough · Stripe Checkout",
+    "focus": "Two paths back from Stripe",
+    "insight": "An order starts as pending. After Stripe creates the checkout session, the server stores its ID and sets pending_payment. The webhook uses the order ID from session metadata.",
+    "steps": [
+      {
+        "label": "Checkout",
+        "path": "app/cart/page.tsx",
+        "detail": "A guest is redirected to sign in. An authenticated shopper can start checkout."
+      },
+      {
+        "label": "Create order",
+        "path": "lib/orders.ts",
+        "detail": "Prisma creates the order with its default status of pending inside the transaction."
+      },
+      {
+        "label": "Attach ID",
+        "path": "lib/stripe.ts",
+        "detail": "The checkout session includes the local order ID as metadata."
+      },
+      {
+        "label": "Store the session",
+        "path": "lib/orders.ts",
+        "detail": "Once Stripe returns a session ID and URL, the server stores the ID and updates the order to pending_payment before redirecting the shopper."
+      },
+      {
+        "label": "Mark paid",
+        "path": "app/webhooks/stripe/route.ts",
+        "detail": "On checkout.session.completed the handler stores the payment intent and marks the order paid. A missing signature or order ID returns 400."
+      }
+    ],
+    "tint": "#bba3ff",
+    "symbol": "card",
+    "headline": "A redirect is only half the story",
+    "scenarios": [
+      {
+        "name": "Webhook",
+        "nodes": [
+          {
+            "label": "Stripe event",
+            "symbol": "network"
+          },
+          {
+            "label": "Signature check",
+            "symbol": "lock"
+          },
+          {
+            "label": "Order lookup",
+            "symbol": "data"
+          },
+          {
+            "label": "Paid",
+            "symbol": "done"
+          }
+        ],
+        "result": "paid",
+        "detail": "A signed checkout.session.completed event carries the order ID in metadata. The handler saves the payment intent with the new status.",
+        "source": "app/webhooks/stripe/route.ts",
+        "sample": "pending → pending_payment → paid"
+      },
+      {
+        "name": "Browser return",
+        "nodes": [
+          {
+            "label": "Success route",
+            "symbol": "card"
+          },
+          {
+            "label": "Read session",
+            "symbol": "search"
+          },
+          {
+            "label": "Pending payment",
+            "symbol": "clock"
+          },
+          {
+            "label": "Processed",
+            "symbol": "done"
+          }
+        ],
+        "result": "payment_processed",
+        "detail": "The success route can change a pending_payment order to payment_processed. This path does not set paid.",
+        "source": "app/checkout/success/route.ts",
+        "sample": "pending → pending_payment → payment_processed"
+      },
+      {
+        "name": "No signature",
+        "nodes": [
+          {
+            "label": "Stripe event",
+            "symbol": "network"
+          },
+          {
+            "label": "Header check",
+            "symbol": "lock"
+          },
+          {
+            "label": "No signature",
+            "symbol": "lock"
+          },
+          {
+            "label": "Reject event",
+            "symbol": "stop"
+          }
+        ],
+        "result": "400 · Missing signature",
+        "detail": "The webhook rejects the request before reading any order record.",
+        "source": "app/webhooks/stripe/route.ts",
+        "sample": "No database update"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "cart",
+        "label": "Order action",
+        "body": "A new order starts in pending. The action stores the Stripe session ID and sets pending_payment after session creation.",
+        "path": "lib/orders.ts"
+      },
+      {
+        "symbol": "card",
+        "label": "Stripe Checkout",
+        "body": "Checkout metadata contains the order ID. Browser navigation and webhook delivery are separate paths.",
+        "path": "lib/stripe.ts"
+      },
+      {
+        "symbol": "grid",
+        "label": "Success route",
+        "body": "For a pending_payment order, the browser return can write payment_processed.",
+        "path": "app/checkout/success/route.ts"
+      },
+      {
+        "symbol": "lock",
+        "label": "Webhook",
+        "body": "A verified checkout.session.completed event updates the corresponding order to paid.",
+        "path": "app/webhooks/stripe/route.ts"
+      }
+    ],
+    "mapTitle": "Two independent paths from Stripe",
+    "connections": [
+      "Session ID",
+      "Redirect",
+      "Signed event"
+    ],
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/checkout/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "Next.js Ecommerce · A redirect is only half the story"
+    }
+  },
+  {
+    "slug": "registration",
+    "shots": [],
+    "title": "Course Registration",
+    "githubUrl": "https://github.com/buihuy13/Smart-Task-Manager",
+    "sourceUnavailable": true,
+    "category": "Backend",
+    "tags": [
+      "Django",
+      "Python",
+      "ORM"
+    ],
+    "desc": "A Django service checks class capacity, prerequisites and timetable conflicts when students register for courses.",
+    "section": "Additional",
+    "status": "IE221 · Team project",
+    "tint": "#86e5cb",
+    "symbol": "book",
+    "headline": "Course enrollment",
+    "team": true,
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/registration/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "Course Registration · Course enrollment"
+    }
+  },
+  {
+    "slug": "ie303",
+    "shots": [
+      {
+        "src": "/projects/ie303/01.png",
+        "alt": "Platform architecture",
+        "width": 1536,
+        "height": 1024,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-1-thumb.webp",
+          "width": 180,
+          "height": 120
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-1.webp",
+          "width": 1080,
+          "height": 720
+        }
+      },
+      {
+        "src": "/projects/ie303/02.jpg",
+        "alt": "Order sequence",
+        "width": 1024,
+        "height": 731,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-2-thumb.webp",
+          "width": 180,
+          "height": 128
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-2.webp",
+          "width": 1024,
+          "height": 731
+        }
+      },
+      {
+        "src": "/projects/ie303/03.jpg",
+        "alt": "Chat sequence",
+        "width": 1024,
+        "height": 649,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-3-thumb.webp",
+          "width": 180,
+          "height": 114
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-3.webp",
+          "width": 1024,
+          "height": 649
+        }
+      },
+      {
+        "src": "/projects/ie303/04.png",
+        "alt": "Customer navigation",
+        "width": 401,
+        "height": 512,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-4-thumb.webp",
+          "width": 110,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-4.webp",
+          "width": 401,
+          "height": 512
+        }
+      },
+      {
+        "src": "/projects/ie303/05.png",
+        "alt": "Merchant navigation",
+        "width": 244,
+        "height": 364,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-5-thumb.webp",
+          "width": 94,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-5.webp",
+          "width": 244,
+          "height": 364
+        }
+      },
+      {
+        "src": "/projects/ie303/06.png",
+        "alt": "Admin navigation",
+        "width": 252,
+        "height": 299,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-6-thumb.webp",
+          "width": 118,
+          "height": 140
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-6.webp",
+          "width": 252,
+          "height": 299
+        }
+      },
+      {
+        "src": "/projects/ie303/07.png",
+        "alt": "Sign-in with OpenID Connect",
+        "width": 1360,
+        "height": 981,
+        "thumbnail": {
+          "src": "/projects/ie303/slide-7-thumb.webp",
+          "width": 180,
+          "height": 130
+        },
+        "preview": {
+          "src": "/projects/ie303/slide-7.webp",
+          "width": 1080,
+          "height": 779
+        }
+      }
+    ],
+    "title": "IE303 Restaurant",
+    "githubUrl": "https://github.com/buihuy13/IE303-Restaurant",
+    "category": "Fullstack",
+    "tags": [
+      "Next.js",
+      "Spring",
+      "Keycloak",
+      "RabbitMQ",
+      "MongoDB"
+    ],
+    "desc": "A restaurant platform connects ordering, payments and notifications through Spring services and RabbitMQ.",
+    "section": "Additional",
+    "status": "IE303 · Team project · Repository diagrams",
+    "tint": "#ffb390",
+    "symbol": "network",
+    "headline": "Restaurant operations",
+    "team": true,
+    "shortcuts": [
+      {
+        "label": "System",
+        "index": 0
+      },
+      {
+        "label": "Orders",
+        "index": 1
+      },
+      {
+        "label": "Chat",
+        "index": 2
+      },
+      {
+        "label": "Sign-in",
+        "index": 6
+      }
+    ],
+    "cover": {
+      "src": "/projects/ie303/cover.webp",
+      "width": 640,
+      "height": 427,
+      "alt": "Platform architecture"
+    },
+    "phoneCover": {
+      "src": "/projects/ie303/phone.webp",
+      "width": 240,
+      "height": 306,
+      "alt": "Customer navigation"
+    }
+  },
+  {
+    "slug": "shop-api",
+    "shots": [],
+    "title": "Shop API",
+    "githubUrl": "https://github.com/FatPat117/NodeJS-Learning",
+    "sourceUnavailable": true,
+    "category": "Backend",
+    "tags": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis"
+    ],
+    "desc": "See how the product repository uses the seller and product IDs to control publication.",
+    "section": "Additional",
+    "status": "Learning project · source walkthrough",
+    "focus": "Which products can a shop change?",
+    "insight": "Shop access and publication are separate checks. Read routes precede the product router’s authentication middleware. Product creation and publication follow it.",
+    "steps": [
+      {
+        "label": "Check key",
+        "path": "ecommerce-service/src/routes/index.js",
+        "detail": "The entry router checks API access before product routes."
+      },
+      {
+        "label": "Authorize",
+        "path": "ecommerce-service/src/routes/product/index.js",
+        "detail": "authenticationV2 protects the seller’s POST and PUT operations."
+      },
+      {
+        "label": "Create",
+        "path": "ecommerce-service/src/services/product.service.xxx.js",
+        "detail": "The product factory selects an implementation by type. Creation also initializes inventory."
+      },
+      {
+        "label": "Publish",
+        "path": "ecommerce-service/src/models/repositories/product.repo.js",
+        "detail": "The repository uses shop and product identifiers to change publication state."
+      }
+    ],
+    "tint": "#ffc96e",
+    "symbol": "cart",
+    "headline": "From seller draft to public catalog",
+    "scenarios": [
+      {
+        "name": "Publish",
+        "nodes": [
+          {
+            "label": "Shop ID",
+            "symbol": "cart"
+          },
+          {
+            "label": "Product ID",
+            "symbol": "tag"
+          },
+          {
+            "label": "Match record",
+            "symbol": "data"
+          },
+          {
+            "label": "Published",
+            "symbol": "done"
+          }
+        ],
+        "result": "Public listing",
+        "detail": "The repository sets isDraft to false and isPublished to true on the matched record.",
+        "source": "ecommerce-service/src/models/repositories/product.repo.js",
+        "sample": "Draft → published"
+      },
+      {
+        "name": "Unpublish",
+        "nodes": [
+          {
+            "label": "Shop ID",
+            "symbol": "cart"
+          },
+          {
+            "label": "Product ID",
+            "symbol": "tag"
+          },
+          {
+            "label": "Match record",
+            "symbol": "data"
+          },
+          {
+            "label": "Draft",
+            "symbol": "file"
+          }
+        ],
+        "result": "Back to draft",
+        "detail": "The inverse operation restores the draft flag and clears the published flag.",
+        "source": "ecommerce-service/src/models/repositories/product.repo.js",
+        "sample": "Published → draft"
+      },
+      {
+        "name": "Wrong seller",
+        "nodes": [
+          {
+            "label": "Shop ID",
+            "symbol": "cart"
+          },
+          {
+            "label": "Product ID",
+            "symbol": "tag"
+          },
+          {
+            "label": "No match",
+            "symbol": "stop"
+          },
+          {
+            "label": "No update",
+            "symbol": "stop"
+          }
+        ],
+        "result": "No matching record",
+        "detail": "The update filter requires both identifiers. A product owned by another shop does not match.",
+        "source": "ecommerce-service/src/models/repositories/product.repo.js",
+        "sample": "Shop mismatch"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "lock",
+        "label": "Shop access",
+        "body": "The product router applies authenticationV2 before seller operations.",
+        "path": "ecommerce-service/src/routes/product/index.js"
+      },
+      {
+        "symbol": "server",
+        "label": "Product controller",
+        "body": "Controller actions pass seller and product data to the service implementation.",
+        "path": "ecommerce-service/src/controllers/product.controller.js"
+      },
+      {
+        "symbol": "code",
+        "label": "Product factory",
+        "body": "The registered class for the product type creates the product and initializes inventory.",
+        "path": "ecommerce-service/src/services/product.service.xxx.js"
+      },
+      {
+        "symbol": "data",
+        "label": "Repository",
+        "body": "Publication requires both the product and seller IDs to match the same record.",
+        "path": "ecommerce-service/src/models/repositories/product.repo.js"
+      }
+    ],
+    "mapTitle": "Product routes and persistence",
+    "connections": [
+      "Shop auth",
+      "Create",
+      "Publish"
+    ],
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/shop-api/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "Shop API · From seller draft to public catalog"
+    },
+    "control": {
+      "type": "checks",
+      "labels": [
+        "Publish",
+        "Same shop"
+      ],
+      "presets": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "priority": [
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "slug": "rabbitmq",
+    "shots": [],
+    "title": "RabbitMQ Patterns",
+    "githubUrl": "https://github.com/FatPat117/RabbitMQ",
+    "sourceUnavailable": true,
+    "category": "Backend",
+    "tags": [
+      "Node.js",
+      "amqplib",
+      "RabbitMQ"
+    ],
+    "desc": "Compare a work queue, a broadcast and a topic exchange by following a message to its destination.",
+    "section": "Additional",
+    "status": "Learning project · independent examples",
+    "focus": "Where does the message go?",
+    "insight": "A queue distributes work. Fanout sends copies to bound queues. Topic bindings select which queues receive a message. Each scenario is a separate example.",
+    "steps": [
+      {
+        "label": "Queue",
+        "path": "queue/producer.js",
+        "detail": "Send a JSON message to ql with a 10-second expiration."
+      },
+      {
+        "label": "Broadcast",
+        "path": "pubsub/post.js",
+        "detail": "Publish to the video fanout exchange with an empty routing key."
+      },
+      {
+        "label": "Subscribe",
+        "path": "pubsub/receiveNoti.js",
+        "detail": "Each subscriber creates an exclusive queue and binds it to video."
+      },
+      {
+        "label": "Filter",
+        "path": "topic/receiveMail.js",
+        "detail": "The consumer binds the queue to send_email with the selected patterns."
+      }
+    ],
+    "tint": "#ffb374",
+    "symbol": "branch",
+    "headline": "One message, three delivery patterns",
+    "scenarios": [
+      {
+        "name": "Queue",
+        "nodes": [
+          {
+            "label": "Producer",
+            "symbol": "branch"
+          },
+          {
+            "label": "Queue ql",
+            "symbol": "network"
+          },
+          {
+            "label": "Consumer",
+            "symbol": "server"
+          }
+        ],
+        "result": "10-second expiration",
+        "detail": "The producer publishes JSON to ql with a per-message expiration of 10,000 milliseconds.",
+        "source": "queue/producer.js",
+        "sample": "1 queue · TTL 10 s"
+      },
+      {
+        "name": "Fanout",
+        "nodes": [
+          {
+            "label": "Publisher",
+            "symbol": "branch"
+          },
+          {
+            "label": "video",
+            "symbol": "video"
+          },
+          {
+            "label": "Queue A",
+            "symbol": "network"
+          },
+          {
+            "label": "Queue B",
+            "symbol": "network"
+          }
+        ],
+        "result": "One copy per bound queue",
+        "detail": "Each subscriber binds an exclusive queue to the video exchange. The two queues here illustrate two subscribers.",
+        "source": "pubsub/receiveNoti.js",
+        "branchAfter": 2,
+        "sample": "1 post → 2 copies"
+      },
+      {
+        "name": "Topic",
+        "nodes": [
+          {
+            "label": "Publisher",
+            "symbol": "branch"
+          },
+          {
+            "label": "send_email",
+            "symbol": "branch"
+          },
+          {
+            "label": "Matching key",
+            "symbol": "done"
+          },
+          {
+            "label": "Bound queue",
+            "symbol": "network"
+          }
+        ],
+        "result": "Pattern matching",
+        "detail": "A routing key is checked against the topic bindings. Only matching queues receive a copy.",
+        "source": "topic/receiveMail.js",
+        "sample": "order.* matches order.new"
+      }
+    ],
+    "architecture": [
+      {
+        "symbol": "file",
+        "label": "Publisher",
+        "body": "The post script sends a JSON message to the video exchange.",
+        "path": "pubsub/post.js"
+      },
+      {
+        "symbol": "network",
+        "label": "Fanout exchange",
+        "body": "The video exchange distributes a copy to each bound queue. The routing key is empty.",
+        "path": "pubsub/post.js"
+      },
+      {
+        "symbol": "chat",
+        "label": "Subscriber A",
+        "body": "One instance of receiveNoti declares its own exclusive queue.",
+        "path": "pubsub/receiveNoti.js"
+      },
+      {
+        "symbol": "chat",
+        "label": "Subscriber B",
+        "body": "A second instance binds a separate queue to the same exchange.",
+        "path": "pubsub/receiveNoti.js"
+      }
+    ],
+    "mapTitle": "Routing a notification to two subscribers",
+    "connections": [
+      "Publish",
+      "Bound queue",
+      "Bound queue"
+    ],
+    "shortcuts": [],
+    "cover": {
+      "src": "/projects/rabbitmq/cover.svg",
+      "width": 600,
+      "height": 360,
+      "alt": "RabbitMQ Patterns · One message, three delivery patterns"
+    },
+    "control": {
+      "type": "routing",
+      "label": "Route",
+      "choices": [
+        "Work item",
+        "Video post",
+        "order.new",
+        "account.new"
+      ],
+      "binding": "order.*"
+    }
+  }
+]

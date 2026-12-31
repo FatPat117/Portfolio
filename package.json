@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "projects:images": "node scripts/project-images.mjs",
+    "test:projects": "node --test tests/projects.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-toast": "^1.2.14",
@@ -32,6 +34,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "postcss": "^8.5.6",
+    "sharp": "0.34.5",
     "tailwindcss": "^4.1.11",
     "vite": "^7.0.4"
   }
