@@ -3,6 +3,11 @@ import { Outlet, ScrollRestoration, useLocation, useNavigationType } from "react
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
+// Direct loads share the "default" key, even across different project URLs.
+function scrollKey({ key, pathname, search, hash }) {
+	return key === "default" ? pathname + search + hash : key;
+}
+
 export default function PageLayout() {
 	const [homeCategory, setHomeCategory] = useState("All");
 	const location = useLocation();
@@ -39,7 +44,7 @@ export default function PageLayout() {
 				<Outlet context={{ homeCategory, setHomeCategory }} />
 			</main>
 			<Footer />
-			<ScrollRestoration />
+			<ScrollRestoration getKey={scrollKey} />
 		</>
 	);
 }

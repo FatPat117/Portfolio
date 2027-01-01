@@ -8,14 +8,14 @@ export function checkScenario(control, checks) {
 export function allocateVoucher(subtotals, amount) {
 	const total = subtotals.reduce((sum, price) => sum + price, 0);
 	const discount = Math.max(0, Math.min(total, Math.floor(amount)));
-	let remaining = discount;
-	return subtotals.map((price, index) => {
-		const share = index === subtotals.length - 1
-			? remaining
-			: total ? Math.floor(discount * price / total) : 0;
-		remaining -= share;
-		return { price, share, net: Math.max(0, price - share) };
-	});
+	const shares = subtotals.map(price => total ? Math.floor(discount * price / total) : 0);
+	let remaining = discount - shares.reduce((sum, share) => sum + share, 0);
+	for (let i = shares.length - 1; i >= 0 && remaining > 0; i--) {
+		const extra = Math.min(remaining, subtotals[i] - shares[i]);
+		shares[i] += extra;
+		remaining -= extra;
+	}
+	return subtotals.map((price, i) => ({ price, share: shares[i], net: price - shares[i] }));
 }
 
 export function albumRequest(project, selection) {

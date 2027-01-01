@@ -6,7 +6,7 @@ import "./project-card.css";
 const positions = [[102, 190], [300, 190], [498, 105], [498, 275]];
 
 function ArchitectureCover({ project }) {
-	const { architecture, mapTitle, tint } = project;
+	const { coverDiagram: { nodes: architecture, title: mapTitle }, tint } = project;
 	return (
 		<svg className="project-cover diagram" viewBox="0 0 600 360" role="img"
 			aria-label={`${mapTitle}. ${architecture.map(node => node.label).join(", ")}`}>
@@ -38,7 +38,7 @@ export default function ProjectCover({ project, detail = false }) {
 	const phone = !detail && project.phoneCover;
 	const [failed, setFailed] = useState(false);
 	const [hidePhone, setHidePhone] = useState(false);
-	if (project.category === "Backend" && project.section === "Portfolio" && project.architecture?.length === positions.length) {
+	if (project.coverDiagram) {
 		return <ArchitectureCover project={project} />;
 	}
 	const kind = shots.length ? "screen" : "artwork";

@@ -5,7 +5,7 @@ import { normalizeProjectQuery } from "../../data/projects";
 export default function useProjectQuery(project) {
 	const { search, hash } = useLocation();
 	const navigate = useNavigate();
-	const { category, view } = normalizeProjectQuery(search, project);
+	const { category, view } = normalizeProjectQuery(search, project, hash);
 
 	useEffect(() => {
 		// Keep explicit, supported views for shared links, including after reload.

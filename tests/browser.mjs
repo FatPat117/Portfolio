@@ -104,16 +104,62 @@ async function checkSize(width, height, scale = 1) {
     assert.equal(await find('.detail-actions .source-notice').count(), Number(Boolean(project.sourceUnavailable)))
     report.details++
     if (project.team) {
-      assert.equal(await find('.project-views').count(), 0)
+      assert.equal(await find('.project-views, .engineering').count(), 0)
       continue
     }
+    await find('#view-architecture[aria-current]').waitFor()
+    await find('.component-map').waitFor()
+    assert.equal(await find('.map-layer').count(), 3)
+    assert.equal(await find('.map-summary').textContent(), project.mapSummary)
+    await find('.detail-actions a[href$="#architecture"]').press('Enter')
+    await find('#architecture:focus').waitFor()
+    await find('#view-flow').click()
+    await find('#flow').waitFor()
+    const guide = project.engineering
+    assert.equal(await find('.sequence').count(), guide.flows.length)
+    const summaries = await find('.sequence').evaluateAll(sections => sections.map(section => ({
+      goal: section.querySelector('.detail-copy').textContent,
+      pair: Array.from(section.querySelectorAll('.guide-example pre'), pre => pre.textContent),
+      alternative: section.querySelector('.case-alternative p').textContent,
+      phases: Array.from(section.querySelectorAll('.sequence-phase'), el => el.textContent),
+      links: section.querySelectorAll('.step-copy a').length,
+    })))
+    assert.deepEqual(summaries, guide.flows.map(flow => ({
+      goal: flow.goal,
+      pair: flow.example.map(side => side.content),
+      alternative: flow.alternative.result,
+      phases: flow.steps.map(step => step.phase).filter(Boolean),
+      links: flow.steps.length,
+    })))
+    assert.equal(await find('.step-copy').count(), guide.flows.flatMap(f => f.steps).length)
+    assert.equal(await find('.file-map li').count(), Object.keys(guide.files).length)
+    await find('.detail-actions a[href$="#engineering"]').press('Enter')
+    await find('#engineering:focus').waitFor()
+    await find('.guide-intro a').first().press('Enter')
+    await find('#sequence-1:focus').waitFor()
+    await find('.step-copy a').first().press('Enter')
+    const file = find('.file-map li:focus')
+    await file.waitFor()
+    assert.equal(await file.locator('.source-ref code').textContent(), guide.flows[0].steps[0].file)
+    for (const summary of await find('.manifest summary').all()) await summary.press('Enter')
+    assert.equal(await find('.manifest dl:visible').count(), await find('.manifest details').count())
+    await layout()
+    await go(path, '.project-intro')
     await find('#view-architecture').press('Enter')
     await find('.component-map').waitFor()
     for (const [index, part] of architecture.entries()) {
       await find('.map-node').nth(index).press('Space')
       assert.equal(await find('#component-info p').textContent(), part.body)
       assert.equal(await find('#component-info code').textContent(), part.path)
+      const edges = Object.keys(part.links).length + architecture.filter(n => n.links[part.id]).length
+      assert.equal(await find('#component-info li').count(), edges)
+      if (width > 850) assert.equal(await find('.map-wires path.active').count(), edges)
+      else assert(await find('.map-row:has([aria-expanded=true]) #component-info').isVisible())
       report.nodes++
+    }
+    if (width <= 850) {
+      await find('.map-node').last().press('Enter')
+      assert.equal(await find('#component-info').count(), 0)
     }
     await layout()
     await find('#view-source').click()
@@ -136,10 +182,15 @@ async function checkSize(width, height, scale = 1) {
       await find('.component-map').waitFor()
       assert.equal(page.url(), new URL(path + '&view=architecture', base).href)
       await find('#next-project').click()
-      await find('#flow').waitFor()
+      await find('.component-map').waitFor()
       assert.equal(page.url(), new URL('/projects/spotify-api?category=Backend', base).href)
     }
   }
+  await go('/projects/youtube-api#flow', '#flow')
+  await page.waitForFunction(() => {
+    const top = document.getElementById('flow').getBoundingClientRect().top
+    return top >= 0 && top < 240
+  })
   await go('/projects/unknown', '.missing-page')
   await find('.missing-page a').click()
   await find('#filter-All').waitFor()

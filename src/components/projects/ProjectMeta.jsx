@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
+import { Network, ArrowDown, ArrowUpRight, Github } from "lucide-react";
 import { sourceUrl, viewSearch } from "../../data/projects";
 
 export function TechList({ tags }) {
@@ -25,8 +25,13 @@ export function ProjectLinks({ project, detail = false }) {
 	return (
 		<div className={detail ? "detail-actions" : "card-actions"}>
 			{detail && !team && (
-				<Link className="pill primary" to={{ search: viewSearch(search), hash: "#flow" }}>
-					{project.slug === "microservices" ? "Dependencies" : "Explore flow"} <ArrowDown size={16} />
+				<Link className="pill primary" to={{ search: viewSearch(search), hash: "#architecture" }}>
+					System map <ArrowDown size={16} />
+				</Link>
+			)}
+			{detail && !team && (
+				<Link className="pill" to={{ search, hash: "#engineering" }}>
+					<Network size={16} /> Technical guide
 				</Link>
 			)}
 			{project.sourceUnavailable ? (

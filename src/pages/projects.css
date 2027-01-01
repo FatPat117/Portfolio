@@ -28,7 +28,7 @@
 }
 .catalog-heading [aria-pressed="true"] sup { color: inherit; }
 .collection { padding: 30px 0 60px; border-top: 1px solid var(--line); }
-.collection h2, .project-insight h2, .source-explorer h2 {
+.collection h2, .source-explorer h2 {
 	font-size: clamp(28px, 2.65vw, 40px);
 	line-height: 1.15;
 	font-weight: 800;
@@ -45,11 +45,11 @@
 }
 .project-trail, .project-pager { justify-content: space-between; padding: 20px 0; }
 .project-trail a, .project-pager a { font-size: 14px; font-weight: 750; min-height: 44px; }
-.project-trail span, .project-pager span, .project-intro figcaption {
+.project-trail span, .project-pager span, .project-intro :is(figcaption, .project-status) {
 	color: var(--muted);
 	font: 500 13px/1.55 Mono, monospace;
 }
-.project-intro, .project-insight {
+.project-intro {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
 	align-items: center;
@@ -57,6 +57,11 @@
 }
 
 .project-intro { padding: 16px 0 58px; }
+.compact-intro { padding-bottom: 36px; }
+.compact-intro .project-status { margin-top: 0; }
+@media (min-width: 851px) {
+	.compact-intro { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
 .project-detail h1 {
 	font-size: clamp(44px, 5.25vw, 76px);
 	text-wrap: balance;
@@ -78,13 +83,13 @@
 }
 .project-intro .tech-list { margin-block: 20px 26px; }
 .project-intro figure { min-width: 0; }
-.project-intro figcaption {
+.project-intro :is(figcaption, .project-status) {
 	display: flex;
 	align-items: baseline;
 	gap: 9px;
 	margin-top: 14px;
 }
-.project-intro figcaption::before {
+.project-intro :is(figcaption, .project-status)::before {
 	content: "";
 	flex: 0 0 9px;
 	height: 9px;
@@ -92,25 +97,8 @@
 	background: var(--tint);
 	border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
 }
-.project-insight {
-	padding: clamp(24px, 3.5vw, 50px);
-	border-radius: 22px;
-	background: color-mix(in srgb, var(--tint) 10%, var(--surface));
-	border: 1px solid color-mix(in srgb, var(--tint) 32%, var(--line));
-}
-.project-insight h2, .source-explorer h2 { margin: 14px 0 0; }
-.source-links h3 { font-size: 15px; font-weight: 750; margin-bottom: 12px; }
-.source-links .source-ref {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 12px;
-	padding: 15px 0;
-	border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-	font: 500 13px/1.5 Mono, monospace;
-	overflow-wrap: anywhere;
-}
-.source-links svg, .project-trail a:hover, .project-pager a:hover, .source-links a:hover { color: var(--blue); }
+.source-explorer h2 { margin: 14px 0 0; }
+.project-trail a:hover, .project-pager a:hover { color: var(--blue); }
 .project-pager { padding: 30px 0; }
 .project-pager #next-project {
 	font-size: clamp(18px, 2vw, 26px);
@@ -124,8 +112,7 @@
 .missing-page a { margin-top: 26px; }
 
 @media (max-width: 850px) {
-	.project-intro, .project-insight { grid-template-columns: minmax(0, 1fr); }
-	.project-intro { padding: 12px 0 34px; }
+	.project-intro { grid-template-columns: minmax(0, 1fr); padding: 12px 0 34px; }
 	.project-detail h1 { font-size: clamp(40px, 10vw, 62px); margin: 10px 0 16px; }
 	.project-intro figure { width: 100%; }
 	.catalog-heading { padding: 32px 0 18px; gap: 18px; }
@@ -134,8 +121,7 @@
 	.project-trail, .project-pager { padding: 12px 0; }
 	.project-pager #next-project { margin-left: 0; }
 	.project-intro .tech-list { margin-block: 16px 20px; }
-	.project-insight { padding: 20px; }
-	.project-intro figcaption, .source-links .source-ref { font-size: 12px; }
+	.project-intro :is(figcaption, .project-status) { font-size: 12px; }
 }
 
 @media (max-width: 480px) {

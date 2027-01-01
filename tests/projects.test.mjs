@@ -25,7 +25,7 @@ test('catalog, team scope and selected work order', async () => {
   assert.deepEqual(projects.filter(p => p.team).map(p => p.slug), ['restaurant', 'registration', 'ie303'])
   assert.equal(detailed.length, 12)
   assert.deepEqual(projects.filter(p => p.sourceUnavailable).map(p => p.slug), ['codeflex', 'registration', 'shop-api', 'rabbitmq'])
-  assert.deepEqual(['scenarios', 'architecture', 'steps'].map(field => count(detailed, field)), [37, 48, 52])
+  assert.deepEqual(['scenarios', 'architecture', 'steps'].map(field => count(detailed, field)), [37, 103, 52])
   for (const p of projects) {
     assert.match(p.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/)
     assert.ok(['Portfolio','Additional'].includes(p.section))
@@ -77,10 +77,25 @@ test('all media and shortcuts match on-disk assets', async () => {
 
 test('architecture, node symbols, forks and source links', () => {
   for (const p of detailed) {
-    assert.ok(p.mapTitle && p.insight)
-    assert.equal(p.architecture.length, 4)
-    assert.equal(p.connections.length, p.architecture.length - 1)
-    assert.ok(p.connections.every(label => label.trim()))
+    assert.ok(p.overview && p.mapTitle && p.mapSummary && p.insight)
+    const nodes = new Map(p.architecture.map(n => [n.id, n]))
+    const layers = [...new Set(p.architecture.map(n => n.layer))]
+    assert.equal(nodes.size, p.architecture.length)
+    assert.equal(layers.length, 3)
+    const connected = new Set()
+    for (const node of nodes.values()) {
+      assert.ok(node.id && node.layer && node.subtitle)
+      for (const [target, label] of Object.entries(node.links)) {
+        assert.ok(label.trim() && nodes.has(target))
+        assert.equal(layers.indexOf(nodes.get(target).layer), layers.indexOf(node.layer) + 1)
+        connected.add(node.id).add(target)
+      }
+    }
+    assert.equal(connected.size, nodes.size, p.slug)
+    if (p.coverDiagram) {
+      assert.equal(p.coverDiagram.nodes.length, 4)
+      assert.ok(p.coverDiagram.nodes.every(n => icons[n.symbol] && n.label))
+    }
     for (const rows of [p.architecture, p.steps]) {
       assert.equal(new Set(rows.map(row => row.label)).size, rows.length)
     }
@@ -113,7 +128,10 @@ test('filters, query normalization and Next stay in the active collection', () =
   assert.equal(nextProject(yt.slug,'Backend').slug,'spotify-api')
   assert.equal(nextProject('missing'),undefined)
   assert.deepEqual(normalizeProjectQuery('?category=Backend&view=architecture', yt),{category:'Backend',view:'architecture'})
-  assert.deepEqual(normalizeProjectQuery('?category=Frontend&view=oops',yt),{category:'All',view:'flow'})
+  assert.deepEqual(normalizeProjectQuery('?category=Frontend&view=oops',yt),{category:'All',view:'architecture'})
+  assert.equal(normalizeProjectQuery('', yt).view, 'architecture')
+  assert.equal(normalizeProjectQuery('', yt, '#flow').view, 'flow')
+  assert.equal(normalizeProjectQuery('?view=source', yt, '#flow').view, 'source')
   assert.deepEqual(normalizeProjectQuery('?category=unknown&view=source',yt),{category:'All',view:'source'})
   assert.deepEqual(normalizeProjectQuery('?view=flow',findProject('ie303')),{category:'All',view:null})
   assert.deepEqual(normalizeProjectQuery('?category=Backend'),{category:'Backend',view:null})
@@ -205,7 +223,7 @@ test('interactive inputs update the displayed case and output together', () => {
   assert.equal(simulate(findProject('comfy'),{index:1,grid:true,dark:true}).sample,'Grid view · Dark')
 })
 
-test('view navigation retains unrelated query keys and the hero returns to default flow', () => {
+test('view navigation retains unrelated query keys and the hero returns to the system map', () => {
   const query = '?category=Backend&view=flow&via=cv&view=source'
   const architecture = viewSearch(query, 'architecture')
   assert.equal(architecture, '?category=Backend&view=architecture&via=cv')
@@ -213,4 +231,77 @@ test('view navigation retains unrelated query keys and the hero returns to defau
   assert.equal(viewSearch(architecture), '?category=Backend&via=cv')
   assert.equal(viewSearch('?view=source'), '')
   assert.equal(viewSearch('', 'flow'), '?view=flow')
+})
+
+test('technical guides connect every step to a participant, file and symbol', () => {
+  for (const project of projects) {
+    const guide = project.engineering
+    if (project.team) {
+      assert.equal(guide, undefined)
+      continue
+    }
+    const { actors, flows, files, manifests, exceptions, tradeoff } = guide
+    assert.ok(actors.every(actor => actor.name && actor.role))
+    assert.equal(new Set(actors.map(actor => actor.name)).size, actors.length)
+    assert.ok(flows.length >= 2 && exceptions.length >= 2 && tradeoff.body)
+    const participants = new Set()
+    for (const flow of flows) {
+      assert.ok(flow.caption && flow.steps.length && flow.goal)
+      assert.ok(flow.alternative.condition && flow.alternative.result)
+      assert.equal(flow.example.length, 2)
+      assert.ok(flow.example.every(side => side.label && side.content))
+      assert.equal(new Set(flow.steps.map(step => step.label)).size, flow.steps.length)
+      for (const step of flow.steps) {
+        assert.ok(actors[step.source] && actors[step.target])
+        participants.add(step.source).add(step.target)
+        assert.ok(step.body && files[step.file]?.symbols.includes(step.symbol), project.slug + ' ' + step.file)
+      }
+    }
+    assert.equal(participants.size, actors.length)
+    assert.ok(manifests.length)
+    for (const manifest of manifests) {
+      assert.ok(manifest.path.endsWith('package.json'))
+      assert.ok(manifest.dependencies || manifest.devDependencies)
+    }
+  }
+})
+
+test('voucher rounding cannot allocate more than a seller subtotal', () => {
+  for (const prices of [[1,1,1],[20,80],[100,500,1]]) {
+    const total = prices.reduce((sum, n) => sum + n, 0)
+    for (let d = 0; d <= total; d++) {
+      const rows = allocateVoucher(prices, d)
+      assert.ok(rows.every(row => row.share <= row.price && row.net >= 0))
+      assert.equal(rows.reduce((sum, row) => sum + row.share, 0), d)
+    }
+  }
+})
+
+test('case studies distinguish branches, local decisions and separate requests', () => {
+  const flows = slug => findProject(slug).engineering.flows
+  const [album] = flows('spotify')
+  const readiness = album.steps.find(step => step.symbol === 'isDatabaseReady')
+  assert.equal(readiness.source, readiness.target)
+  for (const flow of [album, flows('checkout')[1]]) {
+    const phases = flow.steps.map(step => step.phase).filter(Boolean)
+    assert.ok(phases.some(phase => phase.startsWith('Path A')))
+    assert.ok(phases.some(phase => phase.startsWith('Path B')))
+  }
+  const publish = flows('youtube-api')[1]
+  assert.ok(publish.caption.startsWith('PATCH /api/v1/videos/toggle-publish/:videoId'))
+  assert.equal(publish.steps[0].symbol, 'verifyJWT')
+  const scenarios = detailed.flatMap(p => p.engineering.flows)
+  assert.equal(new Set(scenarios.map(flow => flow.goal)).size, scenarios.length)
+  assert.equal(new Set(scenarios.map(flow => flow.alternative.condition)).size, scenarios.length)
+})
+
+test('system maps keep independent workers, messaging examples and Compose services separate', () => {
+  const links = (slug, id) => Object.keys(findProject(slug).architecture.find(n => n.id === id).links)
+  assert.deepEqual(links('microservices', 'gateway'), ['auth', 'user'])
+  assert.deepEqual(links('shop-api', 'worker'), ['consumers'])
+  assert.deepEqual(links('shop-api', 'product'), ['mongo'])
+  for (const [start, middle, end] of [['send','queue','work'], ['post','fanout','notify'], ['mail','topic','match']]) {
+    assert.deepEqual(links('rabbitmq', start), [middle])
+    assert.deepEqual(links('rabbitmq', middle), [end])
+  }
 })

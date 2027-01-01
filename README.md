@@ -1,6 +1,6 @@
 # Tan Phat · Developer portfolio
 
-A React and Vite site with 9 selected projects on the home page and 15 entries in the catalog. Twelve projects include interactive flows, architecture diagrams and source walkthroughs. Three team projects have shorter summaries.
+A React and Vite site with 9 selected projects on the home page and 15 entries in the catalog. Twelve project pages open with a system architecture diagram. Select a component to see its role, connections and source file. The Flow and Source tabs explore specific scenarios and code paths. The technical guide below explains individual use cases, dependencies and tradeoffs. Three team projects have shorter summaries.
 
 ## Run locally
 
@@ -36,6 +36,7 @@ node tests/browser.mjs http://127.0.0.1:4173/
 ## Update a project
 
 - Edit [projects.json](src/data/projects.json) for metadata, gallery captions, architecture, file paths and scenarios. Keep slugs stable for shared URLs. Set `sourceUnavailable` when a repository cannot be opened publicly. Remove it after confirming guest access and update the corresponding test.
+- Give each detailed project a short `mapTitle`, an `overview` for visitors and a `mapSummary` explaining how the parts fit together. Group `architecture` nodes into three layers in display order. Each node has a stable `id`, a `layer`, a `label`, a `subtitle`, a `symbol`, a `body` and a repository-relative `path`. Its `links` object maps IDs in the next layer to short relationship labels. Use an empty object for a node with no outgoing links. Independent branches can start in the middle layer. A featured card can have a separate four-node `coverDiagram`.
 - Put original screenshots under `public/projects/<slug>/`, set each shot's `src` and `alt`, then run `npm run projects:images`. This rebuilds WebP covers, previews and thumbnails and updates image metadata. Keep illustration-only covers alongside their project files. Include the generated files and JSON together.
 - Update [simulations.js](src/data/simulations.js) and its tests for changes to flow logic. Keep examples local and use sample data.
 - Keep `public/fonts/` and the font license in the build inputs. Historical HTML prototypes, local QA files and build output are optional for development.
@@ -47,6 +48,8 @@ Publish `dist/` at the domain root. Serve existing files first, including images
 | Path | Expected result |
 | --- | --- |
 | `/projects?category=Backend` | Six projects with the Backend filter selected |
+| `/projects/spotify` | System architecture opens by default |
+| `/projects/youtube-api#flow` | An existing flow link opens the simulator |
 | `/projects/youtube-api?category=Backend&view=architecture` | Architecture remains selected after a hard refresh |
 | `/projects/codesync?view=source` | Source steps open and link to the corresponding files |
 | `/projects/spotify/cover.webp` | WebP image |

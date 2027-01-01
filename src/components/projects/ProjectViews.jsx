@@ -48,7 +48,7 @@ function CopyLink({ path }) {
 	);
 }
 
-export default function ProjectViews({ project, category, view, children }) {
+export default function ProjectViews({ project, category, view }) {
 	const { search, hash } = useLocation();
 	const nav = useRef(null);
 	const action = useNavigationType();
@@ -79,7 +79,6 @@ export default function ProjectViews({ project, category, view, children }) {
 			</nav>
 			<div hidden={view !== "flow"}>
 				<FlowSimulator project={project} />
-				{children}
 			</div>
 			<div hidden={view !== "architecture"}><ArchitectureViewer project={project} /></div>
 			<div hidden={view !== "source"}><SourceExplorer project={project} /></div>
